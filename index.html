@@ -550,6 +550,68 @@
       font-size: 0.8rem; font-weight: 600; cursor: pointer;
     }
     .intro-skip-btn:hover { border-color: var(--crimson); color: #fff; }
+
+    /* Strict Zero-Overflow Responsive Rules (Portrait & Landscape Phone + PC) */
+    main.container, .view-panel, .hero-banner, .reader-grid, .topic-list, .topic-reader,
+    .sec-card, .point-list li, .q-card, .q-ans, .lab-layout, .lab-stage, .lab-controls,
+    .video-grid, .video-card, .mcq-opts, .mcq-opt {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .topic-item, .topic-item > div, .sec-card, .point-list li, .q-card, .q-ans, .mcq-opt, .hero-banner {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      white-space: normal;
+    }
+    .q-ans { white-space: pre-wrap; }
+    .topic-item > div { flex: 1; min-width: 0; }
+    .topic-item > span { flex-shrink: 0; }
+    .reader-grid { grid-template-columns: minmax(0, 290px) minmax(0, 1fr); }
+    .lab-layout { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    .video-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+    .mcq-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #labCanvas { width: 100%; height: auto; aspect-ratio: 2 / 1; }
+    .data-table-wrap { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .formula-box { max-width: 100%; overflow-x: auto; white-space: normal; overflow-wrap: anywhere; }
+    .mobile-back-topics { display: none; margin-bottom: 10px; }
+
+    /* Portrait Phone & Compact Screens */
+    @media (max-width: 900px) {
+      .reader-grid { grid-template-columns: minmax(0, 1fr); }
+      .lab-layout { grid-template-columns: minmax(0, 1fr); }
+      .topic-list { max-height: 44vh; }
+      .mobile-back-topics { display: inline-flex; }
+    }
+    @media (max-width: 640px) {
+      header.topbar { padding: 10px 12px; gap: 8px; }
+      .brand-text h1 { font-size: 0.92rem; }
+      .brand-text p { font-size: 0.72rem; }
+      .pill-btn { padding: 6px 10px; font-size: 0.78rem; }
+      nav.main-nav { padding: 8px 10px; gap: 5px; }
+      .nav-tab { padding: 7px 11px; font-size: 0.82rem; }
+      main.container { padding: 12px 10px 64px; }
+      .hero-banner { padding: 14px 12px; }
+      .hero-banner h2 { font-size: 1.08rem; }
+      .hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+      .stat-card { padding: 8px 6px; }
+      .stat-val { font-size: 1.05rem; }
+      .stat-lbl { font-size: 0.7rem; }
+      .topic-reader { padding: 14px 12px; }
+      .sec-card { padding: 12px; }
+      .q-card { padding: 12px; }
+      .mcq-opts { grid-template-columns: minmax(0, 1fr); }
+      .search-input { min-width: 0; width: 100%; }
+      .select-input { width: 100%; }
+      .readout-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    /* Landscape Phone Optimization (Side-by-side where wide enough) */
+    @media (orientation: landscape) and (min-width: 680px) and (max-width: 900px) {
+      .reader-grid { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); }
+      .topic-list { max-height: 74vh; }
+      .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .mcq-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
@@ -1302,6 +1364,10 @@
             activeTopicId = btn.dataset.tid;
             renderTopicList();
             renderActiveTopic();
+            if (window.innerWidth <= 900) {
+              const reader = document.getElementById("topicContentBox");
+              if (reader) reader.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
           });
         });
       }
@@ -1311,6 +1377,7 @@
         const box = document.getElementById("topicContentBox");
         if (!t) { box.innerHTML = ""; return; }
         let html = `
+          <button type="button" class="pill-btn mobile-back-topics" onclick="document.getElementById('topicListBox').scrollIntoView({behavior:'smooth', block:'start'})">⬆ সব টপিক দেখুন</button>
           <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
             <div>
               <h2 style="font-size:1.3rem;">${t.icon || ""} ${toBnNum(t.order)}. ${t.title}</h2>
