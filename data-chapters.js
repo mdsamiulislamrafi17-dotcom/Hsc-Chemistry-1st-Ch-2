@@ -16,7 +16,7 @@ window.CHAPTER_META = {
   author: "CREATOR: ERC-YAN • CO-CREATOR: ERC-AIZEN",
   studentPasswordDefault: "2027",
   ownerPinDefault: "Kingrafi",
-  cloudSyncUrlDefault: ""
+  firebaseDbUrl: "https://ignition-academy-exam-default-rtdb.asia-southeast1.firebasedatabase.app"
 };
 
 window.VIDEO_LECTURES = [
