@@ -631,7 +631,7 @@
       <input class="lock-input" id="lockPassInput" type="password" autocomplete="off" placeholder="পাসওয়ার্ড লিখুন" />
       <button class="lock-btn" id="lockSubmitBtn" type="button">প্রবেশ করুন</button>
       <div class="lock-err" id="lockErrMsg"></div>
-      <div class="lock-credit" id="lockCredit">MD SAMIUL ISLAM</div>
+      <div class="lock-credit" id="lockCredit">CREATOR: ERC-YAN • CO-CREATOR: ERC-AIZEN</div>
     </div>
   </section>
 
@@ -664,12 +664,12 @@
           <div class="creator-card">
             <div class="creator-role">★ CREATOR</div>
             <div class="creator-handle">ERC-YAN</div>
-            <div class="creator-name">[ MD SAMIUL ISLAM ]</div>
+            <div class="creator-name">LEAD ARCHITECT</div>
           </div>
           <div class="creator-card">
             <div class="creator-role">★ CO-CREATOR</div>
             <div class="creator-handle">ERC-AIZEN</div>
-            <div class="creator-name">[ AMIR HOSSAIN SHARIF CHY ]</div>
+            <div class="creator-name">CO-ARCHITECT</div>
           </div>
         </div>
       </div>
@@ -705,18 +705,18 @@
     </header>
 
     <nav class="main-nav" aria-label="Primary Navigation">
-      <button class="nav-tab active" data-view="viewChapter" type="button">📖 পাঠ্যবই <span class="badge-cnt" id="cntTopics">০</span></button>
+      <button class="nav-tab active" data-view="viewMcq" type="button">✅ MCQ ব্যাংক <span class="badge-cnt" id="cntMcq">০</span></button>
+      <button class="nav-tab" data-view="viewChapter" type="button">📖 পাঠ্যবই <span class="badge-cnt" id="cntTopics">০</span></button>
       <button class="nav-tab" data-view="viewVideos" type="button">🎥 ভিডিও ক্লাস <span class="badge-cnt" id="cntVideos">০</span></button>
       <button class="nav-tab" data-view="viewLabs" type="button">🧪 ল্যাব ও ডায়াগ্রাম <span class="badge-cnt" id="cntLabs">০</span></button>
       <button class="nav-tab" data-view="viewSq" type="button">📝 ক ও খ (SQ) <span class="badge-cnt" id="cntSq">০</span></button>
       <button class="nav-tab" data-view="viewCq" type="button">📐 সৃজনশীল (CQ) <span class="badge-cnt" id="cntCq">০</span></button>
-      <button class="nav-tab" data-view="viewMcq" type="button">✅ MCQ ব্যাংক <span class="badge-cnt" id="cntMcq">০</span></button>
       <button class="nav-tab" data-view="viewExam" type="button">⏱️ মডেল টেস্ট</button>
     </nav>
 
     <main class="container">
       <!-- CHAPTER READER VIEW -->
-      <section id="viewChapter" class="view-panel active">
+      <section id="viewChapter" class="view-panel">
         <div class="hero-banner">
           <h2 id="heroHeading">অধ্যায় ২: গুণগত রসায়ন (Qualitative Chemistry)</h2>
           <p id="heroDesc" style="color: var(--text-1); font-size: 0.92rem; margin-top: 4px;"></p>
@@ -781,7 +781,7 @@
       </section>
 
       <!-- MCQ BANK VIEW -->
-      <section id="viewMcq" class="view-panel">
+      <section id="viewMcq" class="view-panel active">
         <div class="filter-bar">
           <input class="search-input" id="mcqSearchInput" type="search" placeholder="MCQ প্রশ্ন বা বোর্ড খুঁজুন..." />
           <select class="select-input" id="mcqTopicFilter"></select>
@@ -825,7 +825,7 @@
         <div id="examResultBox" class="hidden"></div>
       </section>
 
-      <footer class="footer-credit" id="footerCredit">MADE BY ERC-YAN • MD SAMIUL ISLAM</footer>
+      <footer class="footer-credit" id="footerCredit">MADE BY ERC-YAN • ERC-YAN</footer>
     </main>
   </div>
 
