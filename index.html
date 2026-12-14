@@ -612,6 +612,30 @@
       .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .mcq-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+
+    /* Owner-Only 7-Day Results & Ranking Dashboard */
+    .nav-tab.hidden { display: none !important; }
+    .owner-podium {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px; margin: 14px 0;
+    }
+    @media (max-width: 640px) { .owner-podium { grid-template-columns: minmax(0, 1fr); } }
+    .podium-card {
+      background: linear-gradient(145deg, var(--bg-2), var(--bg-3));
+      border: 1.5px solid var(--border-hi); border-radius: 14px;
+      padding: 14px; text-align: center; min-width: 0;
+    }
+    .podium-card.rank-1 { border-color: #fbbf24; box-shadow: 0 0 24px rgba(251, 191, 36, 0.22); }
+    .podium-card.rank-2 { border-color: #cbd5e1; }
+    .podium-card.rank-3 { border-color: #f59e0b; }
+    .podium-medal { font-size: 1.7rem; line-height: 1.1; }
+    .podium-name { font-weight: 700; font-size: 1rem; margin-top: 6px; color: var(--text-0); overflow-wrap: anywhere; }
+    .podium-roll { font-size: 0.78rem; color: var(--text-2); }
+    .podium-score { font-size: 1.15rem; font-weight: 800; color: var(--gold); margin-top: 6px; }
+    .owner-cloud-box {
+      margin-top: 18px; background: var(--bg-2); border: 1px solid var(--border-hi);
+      border-radius: var(--radius); padding: 16px;
+    }
   </style>
 </head>
 <body>
@@ -712,6 +736,7 @@
       <button class="nav-tab" data-view="viewSq" type="button">📝 ক ও খ (SQ) <span class="badge-cnt" id="cntSq">০</span></button>
       <button class="nav-tab" data-view="viewCq" type="button">📐 সৃজনশীল (CQ) <span class="badge-cnt" id="cntCq">০</span></button>
       <button class="nav-tab" data-view="viewExam" type="button">⏱️ মডেল টেস্ট</button>
+      <button class="nav-tab hidden" id="navOwnerResults" data-view="viewOwnerResults" type="button">🏆 ওনার রেজাল্ট ও র‍্যাঙ্কিং <span class="badge-cnt" id="cntOwnerRes">০</span></button>
     </nav>
 
     <main class="container">
@@ -795,6 +820,10 @@
         <div class="exam-setup" id="examSetupBox">
           <h2>⏱️ Pro Timed HSC MCQ মডেল টেস্ট</h2>
           <p style="color: var(--text-2); font-size: 0.9rem;">প্রতিটি প্রশ্নের জন্য ১ মিনিট সময়। নেগেটিভ মার্কিং (-০.২৫) চালু বা বন্ধ রেখে বোর্ড/অ্যাডমিশন স্টাইলে পরীক্ষা দাও।</p>
+          <div class="filter-bar" style="margin-bottom: 4px;">
+            <input class="search-input" id="examStudentName" type="text" maxlength="60" placeholder="তোমার পূর্ণ নাম লিখো (র‍্যাঙ্কিংয়ের জন্য আবশ্যক)..." />
+            <input class="search-input" id="examStudentRoll" type="text" maxlength="32" placeholder="রোল / ব্যাচ (ঐচ্ছিক, যেমন: HSC-27)" style="max-width: 240px;" />
+          </div>
           <div class="filter-bar">
             <select class="select-input" id="examCountSelect">
               <option value="15">১৫টি MCQ (১৫ মিনিট)</option>
@@ -823,6 +852,46 @@
         </div>
 
         <div id="examResultBox" class="hidden"></div>
+      </section>
+
+      <!-- OWNER-ONLY 7-DAY STUDENT RESULTS & RANKING DASHBOARD -->
+      <section id="viewOwnerResults" class="view-panel">
+        <div class="hero-banner">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h2>👑 ওনার রেজাল্ট ও ৭ দিনের র‍্যাঙ্কিং ড্যাশবোর্ড</h2>
+              <p style="color:var(--text-2); font-size:0.86rem; margin-top:3px;" id="ownerSyncStatusTxt">সর্বশেষ ৭ দিনের পরীক্ষার্থীদের ফলাফল স্বয়ংক্রিয়ভাবে সংরক্ষিত ও র‍্যাঙ্ক করা হয় (৭ দিন পর স্বয়ংক্রিয়ভাবে মুছে যায়)।</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="pill-btn ai-btn" id="ownerResRefreshBtn">🔄 রিফ্রেশ / সিঙ্ক</button>
+              <button type="button" class="pill-btn" id="ownerResCsvBtn">📥 CSV ডাউনলোড</button>
+              <button type="button" class="pill-btn" id="ownerResClearBtn" style="border-color:var(--red); color:var(--red);">🗑️ লোকাল ক্লিয়ার</button>
+            </div>
+          </div>
+          <div class="hero-stats" id="ownerResStats"></div>
+        </div>
+
+        <div id="ownerPodiumBox" class="owner-podium"></div>
+
+        <div class="filter-bar">
+          <input class="search-input" id="ownerResSearch" type="search" placeholder="শিক্ষার্থীর নাম, রোল/ব্যাচ বা টপিক খুঁজুন..." />
+        </div>
+
+        <div class="sec-card" style="margin-top:0;">
+          <h3>📋 ৭ দিনের পূর্ণাঙ্গ মেধাতালিকা (র‍্যাঙ্কিং)</h3>
+          <div class="data-table-wrap" id="ownerResTableBox"></div>
+        </div>
+
+        <div class="owner-cloud-box">
+          <h3 style="color:var(--cyan); margin-bottom:6px;">☁️ ক্রস-ডিভাইস ক্লাউড সিঙ্ক সেটআপ (সব ফোনের রেজাল্ট একসাথে দেখতে)</h3>
+          <p style="font-size:0.84rem; color:var(--text-2); margin-bottom:10px;">
+            বিনামূল্যে Google Sheets-এ সব শিক্ষার্থীর ফলাফল রিয়েল-টাইম দেখতে <code>Google_Apps_Script_CloudSync.gs</code> ডিপ্লয় করে Web App লিংকটি নিচে সেভ করুন (অথবা GitHub-এ আপলোডের আগে <code>data-chapters.js</code>-এর <code>cloudSyncUrlDefault</code>-এ বসিয়ে দিন)।
+          </p>
+          <div class="filter-bar" style="margin-bottom:0;">
+            <input class="search-input" id="ownerCloudUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+            <button type="button" class="pill-btn ai-btn" id="ownerCloudSaveBtn">💾 লিংক সেভ ও সিঙ্ক</button>
+          </div>
+        </div>
       </section>
 
       <footer class="footer-credit" id="footerCredit">MADE BY ERC-YAN • ERC-YAN</footer>
@@ -1252,6 +1321,9 @@
         badge.textContent = isOwner ? "👑 ওনার মোড" : "🎓 শিক্ষার্থী মোড";
         badge.classList.toggle("owner", isOwner);
         document.getElementById("ownerSettingsBox").classList.toggle("hidden", !isOwner);
+        const ownerNavTab = document.getElementById("navOwnerResults");
+        if (ownerNavTab) ownerNavTab.classList.toggle("hidden", !isOwner);
+        if (isOwner && typeof window.renderOwnerResultsDashboard === "function") window.renderOwnerResultsDashboard(true);
         refreshAllBankCountsAndViews();
         playIntroSequence();
       }
@@ -1260,6 +1332,10 @@
       lockPassInput.addEventListener("keydown", e => { if (e.key === "Enter") attemptUnlock(); });
       document.getElementById("lockNowBtn").addEventListener("click", () => {
         isOwner = false;
+        const ownerNavTab = document.getElementById("navOwnerResults");
+        if (ownerNavTab) ownerNavTab.classList.add("hidden");
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.view === "viewMcq"));
+        document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === "viewMcq"));
         document.getElementById("aiDrawer").classList.remove("open");
         appShell.classList.add("hidden");
         lockScreen.classList.remove("hidden");
@@ -1269,6 +1345,10 @@
       // -------------------- NAVIGATION --------------------
       document.querySelectorAll(".nav-tab").forEach(btn => {
         btn.addEventListener("click", () => {
+          if (btn.dataset.view === "viewOwnerResults" && !isOwner) {
+            showToast("শুধুমাত্র ওনার মোডে এই ড্যাশবোর্ড দেখা যাবে!", "err");
+            return;
+          }
           SFX.tab();
           document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
           document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
@@ -1277,6 +1357,9 @@
           if (target) target.classList.add("active");
           if (btn.dataset.view === "viewLabs") startLabLoop();
           else stopLabLoop();
+          if (btn.dataset.view === "viewOwnerResults" && isOwner && typeof window.renderOwnerResultsDashboard === "function") {
+            window.renderOwnerResultsDashboard(true);
+          }
         });
       });
 
@@ -1690,15 +1773,150 @@
       document.getElementById("mcqSearchInput").addEventListener("input", renderMcqList);
       document.getElementById("mcqTopicFilter").addEventListener("change", renderMcqList);
 
+      // -------------------- 7-DAY RESULTS, RANKING & HYBRID CLOUD SYNC ENGINE --------------------
+      const RESULT_TTL_MS = 7 * 24 * 60 * 60 * 1000; // Exact 7-day retention window
+      const RESULTS_KEY = STORAGE_PREFIX + "studentResults7d";
+      const CLOUD_URL_KEY = STORAGE_PREFIX + "cloudSyncUrl";
+
+      function pruneExpiredResults(list, nowMs) {
+        const now = typeof nowMs === "number" ? nowMs : Date.now();
+        if (!Array.isArray(list)) return [];
+        return list.filter(r => r && typeof r.ts === "number" && (now - r.ts) >= 0 && (now - r.ts) <= RESULT_TTL_MS);
+      }
+
+      function deduplicateResults(list) {
+        const byId = new Map();
+        (list || []).forEach(r => {
+          if (!r || !r.id) return;
+          if (!byId.has(r.id)) byId.set(r.id, r);
+        });
+        return Array.from(byId.values());
+      }
+
+      function rankExamResults(list, nowMs) {
+        const now = typeof nowMs === "number" ? nowMs : Date.now();
+        const valid = deduplicateResults(pruneExpiredResults(list, now)).map(r => {
+          const total = Math.max(1, Number(r.total) || 1);
+          const score = Number(r.score) || 0;
+          const pct = typeof r.pct === "number" ? r.pct : Number(Math.max(0, (score / total) * 100).toFixed(2));
+          const timeSec = Math.max(1, Number(r.timeSec) || total * 60);
+          const msLeft = Math.max(0, RESULT_TTL_MS - (now - r.ts));
+          const daysLeft = Math.max(1, Math.ceil(msLeft / 86400000));
+          return Object.assign({}, r, { total, score, pct, timeSec, daysLeft });
+        });
+        // Deterministic 4-level tie-breaking: Accuracy (%) -> Score -> Faster Time -> Earlier Submission
+        valid.sort((a, b) => {
+          if (b.pct !== a.pct) return b.pct - a.pct;
+          if (b.score !== a.score) return b.score - a.score;
+          if (a.timeSec !== b.timeSec) return a.timeSec - b.timeSec;
+          return a.ts - b.ts;
+        });
+        return valid.map((r, idx) => Object.assign({}, r, { rank: idx + 1 }));
+      }
+
+      function getCloudSyncUrl() {
+        return (localStorage.getItem(CLOUD_URL_KEY) || META.cloudSyncUrlDefault || "").trim();
+      }
+
+      function loadLocalResults() {
+        let raw = [];
+        try { raw = JSON.parse(localStorage.getItem(RESULTS_KEY) || "[]"); } catch (e) { raw = []; }
+        const pruned = deduplicateResults(pruneExpiredResults(raw));
+        if (pruned.length !== raw.length) {
+          localStorage.setItem(RESULTS_KEY, JSON.stringify(pruned));
+        }
+        return pruned;
+      }
+
+      function saveLocalResults(list) {
+        const cleaned = deduplicateResults(pruneExpiredResults(list));
+        localStorage.setItem(RESULTS_KEY, JSON.stringify(cleaned));
+        return cleaned;
+      }
+
+      async function saveAndSyncExamResult(record) {
+        const local = loadLocalResults();
+        local.unshift(record);
+        saveLocalResults(local);
+        const url = getCloudSyncUrl();
+        if (!url) return { synced: false, reason: "local-only" };
+        try {
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "submit", record })
+          });
+          return { synced: true };
+        } catch (err) {
+          return { synced: false, reason: "offline" };
+        }
+      }
+
+      async function fetchMergedRankedResults() {
+        const local = loadLocalResults();
+        const url = getCloudSyncUrl();
+        if (!url) return { ranked: rankExamResults(local), source: "local" };
+        try {
+          const sep = url.includes("?") ? "&" : "?";
+          const res = await fetch(url + sep + "action=list&t=" + Date.now());
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          const remote = Array.isArray(data && data.results) ? data.results : [];
+          const merged = saveLocalResults(remote.concat(local));
+          return { ranked: rankExamResults(merged), source: "cloud" };
+        } catch (err) {
+          return { ranked: rankExamResults(local), source: "local-fallback" };
+        }
+      }
+
+      window.ERC_EXAM_ENGINE = {
+        RESULT_TTL_MS,
+        pruneExpiredResults,
+        deduplicateResults,
+        rankExamResults,
+        getCloudSyncUrl,
+        loadLocalResults,
+        saveLocalResults,
+        saveAndSyncExamResult,
+        fetchMergedRankedResults
+      };
+
+      // Pre-fill saved student identity
+      const stuNameInput = document.getElementById("examStudentName");
+      const stuRollInput = document.getElementById("examStudentRoll");
+      if (stuNameInput) stuNameInput.value = localStorage.getItem(STORAGE_PREFIX + "stuName") || "";
+      if (stuRollInput) stuRollInput.value = localStorage.getItem(STORAGE_PREFIX + "stuRoll") || "";
+
       // -------------------- PRO TIMED HSC MCQ MODEL TEST --------------------
       let examPool = [];
       let examAnswers = {};
       let examTimerInt = null;
       let examSecLeft = 0;
+      let examStartMs = 0;
+      let examActiveMeta = { name: "", roll: "", topicId: "ALL", topicLabel: "সব টপিক" };
+
+      function formatDurationBn(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return toBnNum(m) + "মি " + toBnNum(s) + "সে";
+      }
 
       function startModelTest() {
+        const nameVal = (stuNameInput ? stuNameInput.value : "").trim();
+        const rollVal = (stuRollInput ? stuRollInput.value : "").trim();
+        if (!nameVal) {
+          showToast("পরীক্ষা শুরু করতে তোমার পূর্ণ নাম লিখো!", "err");
+          if (stuNameInput) stuNameInput.focus();
+          return;
+        }
+        localStorage.setItem(STORAGE_PREFIX + "stuName", nameVal);
+        localStorage.setItem(STORAGE_PREFIX + "stuRoll", rollVal);
+
         const reqCount = Number(document.getElementById("examCountSelect").value) || 25;
-        const tid = document.getElementById("examTopicSelect").value;
+        const topicSel = document.getElementById("examTopicSelect");
+        const tid = topicSel.value;
+        const topicLabel = topicSel.options[topicSel.selectedIndex] ? topicSel.options[topicSel.selectedIndex].textContent : "সব টপিক";
         const eligible = MCQS.filter(m => tid === "ALL" || m.topicId === tid);
         if (!eligible.length) { showToast("এই টপিকে কোনো MCQ নেই!", "err"); return; }
 
@@ -1706,6 +1924,8 @@
         examPool = shuffled.slice(0, Math.min(reqCount, shuffled.length));
         examAnswers = {};
         examSecLeft = examPool.length * 60;
+        examStartMs = Date.now();
+        examActiveMeta = { name: nameVal, roll: rollVal || "—", topicId: tid, topicLabel };
 
         document.getElementById("examSetupBox").classList.add("hidden");
         document.getElementById("examResultBox").classList.add("hidden");
@@ -1767,20 +1987,50 @@
           else if (examAnswers[idx] === m.ans) correct++;
           else wrong++;
         });
-        const score = negOn ? (correct - wrong * 0.25) : correct;
+        const score = Number((negOn ? (correct - wrong * 0.25) : correct).toFixed(2));
+        const pct = Number(Math.max(0, (score / Math.max(1, examPool.length)) * 100).toFixed(1));
+        const timeSec = Math.max(1, Math.round((Date.now() - (examStartMs || Date.now())) / 1000));
+        const nowMs = Date.now();
 
-        const hist = JSON.parse(localStorage.getItem(STORAGE_PREFIX + "examHistory") || "[]");
-        hist.unshift({ date: new Date().toLocaleString("bn-BD"), total: examPool.length, correct, wrong, skipped, score: Number(score.toFixed(2)) });
-        localStorage.setItem(STORAGE_PREFIX + "examHistory", JSON.stringify(hist.slice(0, 15)));
+        const record = {
+          id: "ex_" + nowMs + "_" + Math.random().toString(36).slice(2, 7),
+          ts: nowMs,
+          date: new Date(nowMs).toLocaleString("bn-BD"),
+          name: examActiveMeta.name,
+          roll: examActiveMeta.roll,
+          topicId: examActiveMeta.topicId,
+          topicLabel: examActiveMeta.topicLabel,
+          total: examPool.length,
+          correct,
+          wrong,
+          skipped,
+          score,
+          pct,
+          negOn,
+          timeSec
+        };
+
+        // Save to 7-day rolling ledger & sync to cloud if configured
+        saveAndSyncExamResult(record).then(syncInfo => {
+          if (syncInfo && syncInfo.synced) showToast("ফলাফল ক্লাউডে সংরক্ষিত হয়েছে (৭ দিন থাকবে)!", "ok");
+        });
+        if (typeof window.renderOwnerResultsDashboard === "function") window.renderOwnerResultsDashboard();
+
+        const rankedNow = rankExamResults(loadLocalResults());
+        const myEntry = rankedNow.find(r => r.id === record.id);
+        const myRankTxt = myEntry ? "#" + toBnNum(myEntry.rank) : "#১";
 
         document.getElementById("examActiveBox").classList.add("hidden");
         const resBox = document.getElementById("examResultBox");
         resBox.classList.remove("hidden");
         resBox.innerHTML = `
           <div class="hero-banner">
-            <h2>📊 মডেল টেস্ট ফলাফল</h2>
+            <h2>📊 মডেল টেস্ট ফলাফল — ${renderRichText(record.name)}</h2>
+            <p style="color:var(--text-2); font-size:0.86rem; margin-top:4px;">রোল/ব্যাচ: ${renderRichText(record.roll)} • সময়: ${formatDurationBn(timeSec)} • ৭ দিনের র‍্যাঙ্কিংয়ে সংরক্ষিত</p>
             <div class="hero-stats">
               <div class="stat-card"><div class="stat-val" style="color:var(--gold);">${toBnNum(score.toFixed(2))} / ${toBnNum(examPool.length)}</div><div class="stat-lbl">চূড়ান্ত স্কোর</div></div>
+              <div class="stat-card"><div class="stat-val" style="color:var(--cyan);">${toBnNum(pct)}%</div><div class="stat-lbl">নির্ভুলতা</div></div>
+              <div class="stat-card"><div class="stat-val" style="color:var(--gold);">${myRankTxt}</div><div class="stat-lbl">বর্তমান র‍্যাঙ্ক</div></div>
               <div class="stat-card"><div class="stat-val" style="color:var(--green);">${toBnNum(correct)}</div><div class="stat-lbl">সঠিক</div></div>
               <div class="stat-card"><div class="stat-val" style="color:var(--red);">${toBnNum(wrong)}</div><div class="stat-lbl">ভুল</div></div>
               <div class="stat-card"><div class="stat-val" style="color:var(--text-2);">${toBnNum(skipped)}</div><div class="stat-lbl">বাদ</div></div>
@@ -1809,15 +2059,199 @@
       }
 
       function renderExamHistory() {
-        const hist = JSON.parse(localStorage.getItem(STORAGE_PREFIX + "examHistory") || "[]");
+        const ranked = rankExamResults(loadLocalResults());
         const box = document.getElementById("examHistoryBox");
-        if (!hist.length) { box.innerHTML = ""; return; }
-        box.innerHTML = `<h4 style="margin-top:10px; color:var(--cyan);">সাম্প্রতিক পরীক্ষার ইতিহাস</h4>` +
-          hist.slice(0, 5).map(h => `<div style="font-size:0.84rem; color:var(--text-1); padding:6px 0; border-bottom:1px solid var(--border);">📅 ${h.date} — স্কোর: <strong style="color:var(--gold);">${toBnNum(h.score)} / ${toBnNum(h.total)}</strong> (সঠিক: ${toBnNum(h.correct)}, ভুল: ${toBnNum(h.wrong)})</div>`).join("");
+        if (!ranked.length) { box.innerHTML = ""; return; }
+        box.innerHTML = `<h4 style="margin-top:10px; color:var(--cyan);">🏆 সাম্প্রতিক ৭ দিনের র‍্যাঙ্কিং (শীর্ষ ৫)</h4>` +
+          ranked.slice(0, 5).map(h => {
+            const medal = h.rank === 1 ? "🥇" : h.rank === 2 ? "🥈" : h.rank === 3 ? "🥉" : "#" + toBnNum(h.rank);
+            return `<div style="font-size:0.84rem; color:var(--text-1); padding:7px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+              <span><strong>${medal}</strong> ${renderRichText(h.name)} <span style="color:var(--text-2);">(${renderRichText(h.roll)})</span></span>
+              <span>স্কোর: <strong style="color:var(--gold);">${toBnNum(h.score)}/${toBnNum(h.total)} (${toBnNum(h.pct)}%)</strong> • ⏱️ ${formatDurationBn(h.timeSec)}</span>
+            </div>`;
+          }).join("");
       }
 
       document.getElementById("examStartBtn").addEventListener("click", startModelTest);
       document.getElementById("examSubmitBtn").addEventListener("click", submitModelTest);
+
+      // -------------------- OWNER-ONLY 7-DAY RESULTS & LEADERBOARD UI --------------------
+      let latestOwnerRanked = [];
+      let clearConfirmArmed = false;
+
+      function renderOwnerTableAndPodium(ranked) {
+        const cntEl = document.getElementById("cntOwnerRes");
+        if (cntEl) cntEl.textContent = toBnNum(ranked.length);
+
+        const uniqueStudents = new Set(ranked.map(r => (r.name || "").trim().toLowerCase() + "|" + (r.roll || "").trim().toLowerCase())).size;
+        const avgPct = ranked.length ? (ranked.reduce((a, r) => a + r.pct, 0) / ranked.length).toFixed(1) : "0.0";
+        const topPct = ranked.length ? ranked[0].pct.toFixed(1) : "0.0";
+
+        const statsBox = document.getElementById("ownerResStats");
+        if (statsBox) {
+          statsBox.innerHTML = [
+            { v: toBnNum(ranked.length), l: "৭ দিনের মোট পরীক্ষা" },
+            { v: toBnNum(uniqueStudents), l: "মোট পরীক্ষার্থী" },
+            { v: toBnNum(avgPct) + "%", l: "গড় নির্ভুলতা" },
+            { v: toBnNum(topPct) + "%", l: "সর্বোচ্চ ফলাফল" }
+          ].map(s => `<div class="stat-card"><div class="stat-val">${s.v}</div><div class="stat-lbl">${s.l}</div></div>`).join("");
+        }
+
+        const podiumBox = document.getElementById("ownerPodiumBox");
+        if (podiumBox) {
+          if (!ranked.length) {
+            podiumBox.innerHTML = "";
+          } else {
+            const medals = ["🥇", "🥈", "🥉"];
+            podiumBox.innerHTML = ranked.slice(0, 3).map((r, i) => `
+              <div class="podium-card rank-${i + 1}">
+                <div class="podium-medal">${medals[i]}</div>
+                <div class="podium-name">${renderRichText(r.name)}</div>
+                <div class="podium-roll">রোল/ব্যাচ: ${renderRichText(r.roll || "—")}</div>
+                <div class="podium-score">${toBnNum(r.score)} / ${toBnNum(r.total)} (${toBnNum(r.pct)}%)</div>
+                <div style="font-size:0.76rem; color:var(--text-2); margin-top:4px;">⏱️ ${formatDurationBn(r.timeSec)} • মেয়াদ: ${toBnNum(r.daysLeft)} দিন বাকি</div>
+              </div>
+            `).join("");
+          }
+        }
+
+        const q = (document.getElementById("ownerResSearch")?.value || "").trim().toLowerCase();
+        const filtered = ranked.filter(r => {
+          if (!q) return true;
+          return ((r.name || "") + " " + (r.roll || "") + " " + (r.topicLabel || "")).toLowerCase().includes(q);
+        });
+
+        const tblBox = document.getElementById("ownerResTableBox");
+        if (!tblBox) return;
+        if (!filtered.length) {
+          tblBox.innerHTML = `<p style="padding:14px; color:var(--text-2);">সর্বশেষ ৭ দিনে কোনো পরীক্ষার ফলাফল পাওয়া যায়নি।</p>`;
+          return;
+        }
+        tblBox.innerHTML = `
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>র‍্যাঙ্ক</th>
+                <th>শিক্ষার্থীর নাম</th>
+                <th>রোল / ব্যাচ</th>
+                <th>টপিক</th>
+                <th>স্কোর</th>
+                <th>নির্ভুলতা</th>
+                <th>সময়</th>
+                <th>তারিখ</th>
+                <th>মেয়াদ বাকি</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.map(r => {
+                const medal = r.rank === 1 ? "🥇 ১" : r.rank === 2 ? "🥈 ২" : r.rank === 3 ? "🥉 ৩" : "#" + toBnNum(r.rank);
+                return `<tr>
+                  <td><strong>${medal}</strong></td>
+                  <td><strong>${renderRichText(r.name)}</strong></td>
+                  <td>${renderRichText(r.roll || "—")}</td>
+                  <td>${renderRichText(r.topicLabel || "সব টপিক")}</td>
+                  <td style="color:var(--gold); font-weight:700;">${toBnNum(r.score)} / ${toBnNum(r.total)}</td>
+                  <td style="color:var(--green); font-weight:700;">${toBnNum(r.pct)}%</td>
+                  <td>${formatDurationBn(r.timeSec)}</td>
+                  <td style="font-size:0.78rem;">${renderRichText(r.date || "")}</td>
+                  <td><span class="tag-chip">${toBnNum(r.daysLeft)} দিন</span></td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      async function renderOwnerResultsDashboard(syncCloud) {
+        if (!isOwner) return;
+        const urlInput = document.getElementById("ownerCloudUrlInput");
+        if (urlInput && !urlInput.value) urlInput.value = getCloudSyncUrl();
+
+        // Instant local render first
+        latestOwnerRanked = rankExamResults(loadLocalResults());
+        renderOwnerTableAndPodium(latestOwnerRanked);
+
+        const statusEl = document.getElementById("ownerSyncStatusTxt");
+        if (syncCloud && getCloudSyncUrl()) {
+          if (statusEl) statusEl.textContent = "☁️ ক্লাউড থেকে সব শিক্ষার্থীর ৭ দিনের ফলাফল সিঙ্ক হচ্ছে...";
+          const res = await fetchMergedRankedResults();
+          latestOwnerRanked = res.ranked;
+          renderOwnerTableAndPodium(latestOwnerRanked);
+          if (statusEl) {
+            statusEl.textContent = res.source === "cloud"
+              ? "☁️ লাইভ ক্লাউড সিঙ্ক চালু — সব ডিভাইসের সর্বশেষ ৭ দিনের ফলাফল দেখানো হচ্ছে।"
+              : "⚠️ ক্লাউডে সংযোগ হয়নি — লোকাল ডিভাইসের ৭ দিনের ফলাফল দেখানো হচ্ছে।";
+          }
+        } else if (statusEl) {
+          statusEl.textContent = getCloudSyncUrl()
+            ? "☁️ ক্লাউড সিঙ্ক কনফিগার করা আছে (রিফ্রেশ বাটনে ক্লিক করে আপডেট করুন)।"
+            : "💾 লোকাল মোড চালু (এই ডিভাইসের ৭ দিনের ফলাফল)। সব ফোনের রেজাল্ট দেখতে নিচে Cloud Sync URL সেভ করুন।";
+        }
+      }
+      window.renderOwnerResultsDashboard = renderOwnerResultsDashboard;
+
+      const ownerSearchEl = document.getElementById("ownerResSearch");
+      if (ownerSearchEl) ownerSearchEl.addEventListener("input", () => renderOwnerTableAndPodium(latestOwnerRanked));
+
+      const ownerRefreshBtn = document.getElementById("ownerResRefreshBtn");
+      if (ownerRefreshBtn) ownerRefreshBtn.addEventListener("click", () => renderOwnerResultsDashboard(true));
+
+      const ownerCsvBtn = document.getElementById("ownerResCsvBtn");
+      if (ownerCsvBtn) {
+        ownerCsvBtn.addEventListener("click", () => {
+          if (!latestOwnerRanked.length) { showToast("ডাউনলোড করার মতো কোনো ফলাফল নেই!", "err"); return; }
+          const headers = ["Rank", "Name", "Roll_Batch", "Topic", "Score", "Total", "Accuracy_Pct", "Correct", "Wrong", "Skipped", "Time_Sec", "Date", "Days_Left"];
+          const rows = latestOwnerRanked.map(r => [
+            r.rank, r.name, r.roll, r.topicLabel, r.score, r.total, r.pct,
+            r.correct, r.wrong, r.skipped, r.timeSec, r.date, r.daysLeft
+          ].map(v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"').join(","));
+          const csv = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+          const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "Ignition_Academy_7Day_Results.csv";
+          a.click();
+          URL.revokeObjectURL(a.href);
+          showToast("৭ দিনের রেজাল্ট CSV ডাউনলোড হয়েছে!", "ok");
+        });
+      }
+
+      const ownerClearBtn = document.getElementById("ownerResClearBtn");
+      if (ownerClearBtn) {
+        ownerClearBtn.addEventListener("click", () => {
+          if (!clearConfirmArmed) {
+            clearConfirmArmed = true;
+            ownerClearBtn.textContent = "⚠️ নিশ্চিত? আবার ক্লিক করুন";
+            setTimeout(() => {
+              clearConfirmArmed = false;
+              ownerClearBtn.textContent = "🗑️ লোকাল ক্লিয়ার";
+            }, 4000);
+            return;
+          }
+          clearConfirmArmed = false;
+          ownerClearBtn.textContent = "🗑️ লোকাল ক্লিয়ার";
+          localStorage.removeItem(RESULTS_KEY);
+          latestOwnerRanked = [];
+          renderOwnerTableAndPodium([]);
+          renderExamHistory();
+          showToast("লোকাল ৭ দিনের রেজাল্ট ক্লিয়ার হয়েছে।", "ok");
+        });
+      }
+
+      const ownerCloudSaveBtn = document.getElementById("ownerCloudSaveBtn");
+      if (ownerCloudSaveBtn) {
+        ownerCloudSaveBtn.addEventListener("click", () => {
+          const val = (document.getElementById("ownerCloudUrlInput")?.value || "").trim();
+          if (val && !/^https:\/\//i.test(val)) {
+            showToast("সঠিক https:// Google Apps Script Web App লিংক দিন!", "err");
+            return;
+          }
+          localStorage.setItem(CLOUD_URL_KEY, val);
+          showToast(val ? "ক্লাউড সিঙ্ক লিংক সংরক্ষিত হয়েছে!" : "ক্লাউড লিংক মুছে লোকাল মোডে ফেরানো হয়েছে।", "ok");
+          renderOwnerResultsDashboard(Boolean(val));
+        });
+      }
+
 
       // -------------------- 4-TAB AI DRAWER SHELL --------------------
       const aiDrawer = document.getElementById("aiDrawer");

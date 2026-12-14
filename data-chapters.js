@@ -15,7 +15,8 @@ window.CHAPTER_META = {
   brand: "IGNITION ACADEMY • ERC-YAN",
   author: "CREATOR: ERC-YAN • CO-CREATOR: ERC-AIZEN",
   studentPasswordDefault: "2027",
-  ownerPinDefault: "Kingrafi"
+  ownerPinDefault: "Kingrafi",
+  cloudSyncUrlDefault: ""
 };
 
 window.VIDEO_LECTURES = [
