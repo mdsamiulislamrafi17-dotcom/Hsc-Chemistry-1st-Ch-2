@@ -2,7 +2,11 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090507" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ignition Academy" />
   <title>Ignition Academy × ERC-YAN — গুণগত রসায়ন (Qualitative Chemistry)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -633,10 +637,287 @@
     .podium-name { font-weight: 700; font-size: 1rem; margin-top: 6px; color: var(--text-0); overflow-wrap: anywhere; }
     .podium-roll { font-size: 0.78rem; color: var(--text-2); }
     .podium-score { font-size: 1.15rem; font-weight: 800; color: var(--gold); margin-top: 6px; }
-    .owner-cloud-box {
-      margin-top: 18px; background: var(--bg-2); border: 1px solid var(--border-hi);
-      border-radius: var(--radius); padding: 16px;
+/* ==================== REDWAN'S METHOD-STYLE PORTAL LAYER ==================== */
+    .brand-group { cursor: pointer; }
+    .portal-hero {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px;
+      background: radial-gradient(circle at 12% 18%, rgba(246, 36, 61, 0.22), transparent 52%),
+                  radial-gradient(circle at 88% 82%, rgba(251, 191, 36, 0.10), transparent 48%),
+                  linear-gradient(145deg, var(--bg-2), var(--bg-1));
+      border: 1px solid var(--border-hi); border-radius: 18px; padding: 26px; margin-bottom: 22px;
+      align-items: center;
     }
+    .portal-live-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 99px;
+      background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.42);
+      color: var(--green); font-size: 0.78rem; font-weight: 700; margin-bottom: 12px;
+    }
+    .portal-live-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 10px var(--green); display: inline-block;
+    }
+    .portal-hero h2 {
+      font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.26; color: var(--text-0);
+      font-weight: 700; margin-bottom: 10px;
+    }
+    .portal-hero h2 span { color: var(--crimson); }
+    .portal-hero-sub {
+      color: var(--text-1); font-size: 0.94rem; line-height: 1.65; margin-bottom: 18px;
+    }
+    .portal-cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .portal-btn-primary {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark)); color: #fff;
+      border: 1px solid rgba(255,255,255,0.18); padding: 11px 18px; border-radius: 12px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 22px rgba(246, 36, 61, 0.30); transition: transform 0.15s ease;
+    }
+    .portal-btn-primary:hover { transform: translateY(-1px); }
+    .portal-btn-ghost {
+      background: var(--bg-3); color: var(--text-0); border: 1px solid var(--border-hi);
+      padding: 11px 16px; border-radius: 12px; font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+    }
+    .portal-btn-ghost:hover { border-color: var(--crimson); color: var(--crimson); }
+    .portal-featured-card {
+      background: linear-gradient(160deg, var(--bg-3), var(--bg-2));
+      border: 1px solid rgba(246, 36, 61, 0.45); border-radius: 16px; padding: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35); min-width: 0;
+    }
+    .portal-featured-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+    }
+    .portal-badge-live {
+      background: rgba(52, 211, 153, 0.16); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.45);
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+    }
+    .portal-badge-soon {
+      background: rgba(251, 191, 36, 0.14); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.38);
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 99px;
+    }
+    .portal-mini-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 14px;
+    }
+    .portal-mini-stat {
+      background: var(--bg-1); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 6px; text-align: center;
+    }
+    .portal-mini-stat b { display: block; font-size: 1rem; color: var(--gold); }
+    .portal-mini-stat span { font-size: 0.72rem; color: var(--text-2); }
+
+    .subject-strip {
+      display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 12px; margin-bottom: 20px;
+    }
+    .subject-pill {
+      flex: 0 0 auto; background: var(--bg-2); border: 1px solid var(--border-hi);
+      border-radius: 12px; padding: 10px 14px; cursor: pointer; display: flex; align-items: center; gap: 9px;
+      color: var(--text-0); font-weight: 600; font-size: 0.86rem; transition: border-color 0.15s ease;
+    }
+    .subject-pill:hover, .subject-pill.live { border-color: var(--crimson); background: rgba(246, 36, 61, 0.12); }
+
+    .portal-section { margin-bottom: 26px; }
+    .portal-sec-head {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .portal-sec-head h3 { font-size: 1.18rem; color: var(--text-0); display: flex; align-items: center; gap: 8px; }
+    .portal-sec-sub { font-size: 0.84rem; color: var(--text-2); margin-top: 2px; }
+
+    .bento-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+    }
+    .bento-card {
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; min-width: 0;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .bento-card:hover { transform: translateY(-2px); border-color: var(--crimson); }
+    .bento-icon { font-size: 1.55rem; }
+    .bento-card h4 { font-size: 0.96rem; color: var(--text-0); }
+    .bento-card p { font-size: 0.82rem; color: var(--text-2); line-height: 1.5; }
+    .bento-link { font-size: 0.8rem; font-weight: 700; color: var(--crimson); }
+
+    .course-filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .course-filter-btn {
+      padding: 7px 14px; border-radius: 99px; border: 1px solid var(--border-hi);
+      background: var(--bg-2); color: var(--text-1); font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .course-filter-btn.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+    .course-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    }
+    .course-card {
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 15px; padding: 16px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0;
+    }
+    .course-card.is-live {
+      border-color: rgba(246, 36, 61, 0.55);
+      background: linear-gradient(155deg, rgba(246, 36, 61, 0.10), var(--bg-2));
+    }
+    .course-card h4 { font-size: 1rem; color: var(--text-0); line-height: 1.35; }
+    .course-meta-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .course-tag {
+      font-size: 0.74rem; padding: 3px 8px; border-radius: 8px;
+      background: var(--bg-3); color: var(--text-1); border: 1px solid var(--border);
+    }
+
+    .ebook-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+    }
+    .ebook-card {
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 14px; padding: 15px;
+      cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .ebook-card:hover { border-color: var(--gold); }
+    .ebook-card h4 { font-size: 0.92rem; color: var(--text-0); }
+    .ebook-card p { font-size: 0.8rem; color: var(--text-2); }
+
+    .instructor-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+    }
+    .instructor-card {
+      background: var(--bg-2); border: 1px solid var(--border-hi); border-radius: 15px; padding: 16px;
+      display: flex; align-items: center; gap: 14px; min-width: 0;
+    }
+    .instructor-avatar {
+      width: 78px; height: 78px; border-radius: 14px; object-fit: cover;
+      border: 2px solid var(--crimson); flex-shrink: 0; background: var(--bg-3);
+    }
+    .instructor-avatar-placeholder {
+      width: 78px; height: 78px; border-radius: 14px; flex-shrink: 0;
+      background: var(--bg-3); border: 1px dashed var(--border-hi);
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+    }
+    .instructor-info h4 { font-size: 1.02rem; color: var(--text-0); }
+    .instructor-info .inst-role { font-size: 0.82rem; color: var(--crimson); font-weight: 700; margin: 2px 0; }
+    .instructor-info p { font-size: 0.8rem; color: var(--text-2); line-height: 1.45; }
+
+    .faq-list { display: grid; gap: 10px; }
+    details.faq-item {
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 15px;
+    }
+    details.faq-item summary {
+      font-weight: 700; font-size: 0.92rem; color: var(--text-0); cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    details.faq-item p { margin-top: 8px; font-size: 0.86rem; color: var(--text-1); line-height: 1.6; }
+
+    .portal-footer {
+      margin-top: 28px; padding: 20px; border-radius: 16px;
+      background: var(--bg-1); border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .portal-footer-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .portal-footer-links button {
+      background: none; border: none; color: var(--text-2); font-size: 0.84rem; cursor: pointer; padding: 2px 4px;
+    }
+    .portal-footer-links button:hover { color: var(--crimson); }
+
+    @media (max-width: 960px) {
+      .portal-hero { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+      .bento-grid, .ebook-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .instructor-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .bento-grid, .ebook-grid, .course-grid { grid-template-columns: minmax(0, 1fr); }
+      .portal-mini-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+
+    /* ==================== 5-MODE EXAM BUILDER & 5-CATEGORY RANKING ==================== */
+    .exam-mode-tabs, .rank-cat-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0;
+    }
+    .exam-mode-btn, .rank-cat-btn {
+      padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border-hi);
+      background: var(--bg-1); color: var(--text-1); font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .exam-mode-btn:hover, .rank-cat-btn:hover { border-color: var(--crimson); color: var(--text-0); }
+    .exam-mode-btn.active, .rank-cat-btn.active {
+      background: rgba(246, 36, 61, 0.18); border-color: var(--crimson); color: var(--text-0);
+      box-shadow: 0 0 0 1px rgba(246, 36, 61, 0.35);
+    }
+    .exam-scope-panel {
+      background: var(--bg-1); border: 1px solid var(--border-hi); border-radius: 12px;
+      padding: 14px; margin: 10px 0 14px;
+    }
+    .exam-check-head {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      margin-bottom: 10px; font-size: 0.84rem; color: var(--text-1);
+    }
+    .exam-check-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px;
+      max-height: 220px; overflow-y: auto; padding-right: 4px;
+    }
+    .exam-check-pill {
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 9px;
+      background: var(--bg-2); border: 1px solid var(--border); font-size: 0.82rem; color: var(--text-1);
+      cursor: pointer; user-select: none; min-width: 0;
+    }
+    .exam-check-pill:hover { border-color: var(--crimson); }
+    .exam-check-pill.is-disabled { opacity: 0.5; cursor: not-allowed; }
+    .exam-check-pill input { accent-color: var(--crimson); flex-shrink: 0; }
+    .exam-pool-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 99px;
+      background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.38);
+      color: var(--green); font-size: 0.8rem; font-weight: 700;
+    }
+    .rank-filter-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center;
+    }
+
+
+    /* ==================== FOLDER-STYLE COURSES & CHAPTER WORKSPACE ==================== */
+    .folder-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    }
+    .folder-card {
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 15px; padding: 18px;
+      cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; min-width: 0;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .folder-card:hover { transform: translateY(-2px); border-color: var(--crimson); }
+    .folder-card.is-live {
+      border-color: rgba(246, 36, 61, 0.55);
+      background: linear-gradient(155deg, rgba(246, 36, 61, 0.11), var(--bg-2));
+    }
+    .folder-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .folder-icon-lg { font-size: 1.9rem; line-height: 1; }
+    .folder-crumb-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      background: var(--bg-2); border: 1px solid var(--border-hi); border-radius: 14px;
+      padding: 12px 16px; margin-bottom: 14px;
+    }
+    .folder-crumb-path {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.88rem; color: var(--text-1);
+    }
+    .folder-crumb-path strong { color: var(--text-0); }
+    .chapter-ws-bar {
+      background: linear-gradient(145deg, var(--bg-2), var(--bg-1));
+      border: 1px solid rgba(246, 36, 61, 0.45); border-radius: 16px;
+      padding: 14px 16px; margin-bottom: 16px;
+    }
+    .chapter-ws-top {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .chapter-subtabs {
+      display: flex; flex-wrap: wrap; gap: 7px;
+    }
+    .chap-subtab {
+      padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border-hi);
+      background: var(--bg-1); color: var(--text-1); font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    }
+    .chap-subtab:hover { border-color: var(--crimson); color: var(--text-0); }
+    .chap-subtab.active {
+      background: rgba(246, 36, 61, 0.18); border-color: var(--crimson); color: var(--text-0);
+    }
+    @media (max-width: 900px) { .folder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .folder-grid { grid-template-columns: minmax(0, 1fr); } }
+
   </style>
 </head>
 <body>
@@ -714,7 +995,7 @@
   <!-- MAIN APPLICATION SHELL -->
   <div id="appShell" class="hidden">
     <header class="topbar">
-      <div class="brand-group">
+      <div class="brand-group" id="brandHomeBtn" title="হোম পেজে যান">
         <div class="brand-logo"><img id="navLogoImg" alt="Ignition Academy" /></div>
         <div class="brand-text">
           <h1 id="hdrTitle">গুণগত রসায়ন (Qualitative Chemistry)</h1>
@@ -730,17 +1011,289 @@
     </header>
 
     <nav class="main-nav" aria-label="Primary Navigation">
-      <button class="nav-tab active" data-view="viewMcq" type="button">✅ MCQ ব্যাংক <span class="badge-cnt" id="cntMcq">০</span></button>
-      <button class="nav-tab" data-view="viewChapter" type="button">📖 পাঠ্যবই <span class="badge-cnt" id="cntTopics">০</span></button>
-      <button class="nav-tab" data-view="viewVideos" type="button">🎥 ভিডিও ক্লাস <span class="badge-cnt" id="cntVideos">০</span></button>
-      <button class="nav-tab" data-view="viewLabs" type="button">🧪 ল্যাব ও ডায়াগ্রাম <span class="badge-cnt" id="cntLabs">০</span></button>
-      <button class="nav-tab" data-view="viewSq" type="button">📝 ক ও খ (SQ) <span class="badge-cnt" id="cntSq">০</span></button>
-      <button class="nav-tab" data-view="viewCq" type="button">📐 সৃজনশীল (CQ) <span class="badge-cnt" id="cntCq">০</span></button>
+      <button class="nav-tab active" data-view="viewPortalHome" type="button">🏠 হোম</button>
+      <button class="nav-tab" data-view="viewCourses" type="button">📚 কোর্স ও অধ্যায়</button>
       <button class="nav-tab" data-view="viewExam" type="button">⏱️ মডেল টেস্ট</button>
-      <button class="nav-tab hidden" id="navOwnerResults" data-view="viewOwnerResults" type="button">🏆 ওনার রেজাল্ট ও র‍্যাঙ্কিং <span class="badge-cnt" id="cntOwnerRes">০</span></button>
+      <button class="nav-tab" data-view="viewLeaderboard" type="button">🏆 লিডারবোর্ড</button>
+      <button class="nav-tab hidden" id="navOwnerResults" data-view="viewOwnerResults" type="button">👑 ওনার প্যানেল <span class="badge-cnt" id="cntOwnerRes">০</span></button>
     </nav>
 
     <main class="container">
+      <!-- INNER CHAPTER FOLDER WORKSPACE BAR (ONLY VISIBLE INSIDE AN OPEN CHAPTER) -->
+      <div id="chapterWorkspaceBar" class="chapter-ws-bar hidden" aria-label="Chapter Folder Navigation">
+        <div class="chapter-ws-top">
+          <div class="folder-crumb-path">
+            <button type="button" class="pill-btn" id="chapBackToSubjBtn" style="padding:5px 11px; font-size:0.8rem;">← অধ্যায় তালিকায় ফিরুন</button>
+            <span style="color:var(--text-2);">📁</span>
+            <span id="chapWsSubjectLbl" style="color:var(--text-2);">রসায়ন ১ম পত্র</span>
+            <span style="color:var(--text-2);">›</span>
+            <strong id="chapWsTitleLbl">অধ্যায় ২: গুণগত রসায়ন</strong>
+          </div>
+          <button type="button" class="portal-btn-primary" id="chapWsExamBtn" style="padding:7px 13px; font-size:0.82rem;">⏱️ এই অধ্যায়ের পরীক্ষা দাও</button>
+        </div>
+        <div class="chapter-subtabs" id="chapterSubtabs">
+          <button class="chap-subtab active" data-cview="viewMcq" type="button">✅ MCQ ব্যাংক <span class="badge-cnt" id="cntMcq">০</span></button>
+          <button class="chap-subtab" data-cview="viewChapter" type="button">📖 পাঠ্যবই <span class="badge-cnt" id="cntTopics">০</span></button>
+          <button class="chap-subtab" data-cview="viewVideos" type="button">🎥 ভিডিও ক্লাস <span class="badge-cnt" id="cntVideos">০</span></button>
+          <button class="chap-subtab" data-cview="viewLabs" type="button">🧪 ল্যাব ও ডায়াগ্রাম <span class="badge-cnt" id="cntLabs">০</span></button>
+          <button class="chap-subtab" data-cview="viewSq" type="button">📝 ক ও খ (SQ) <span class="badge-cnt" id="cntSq">০</span></button>
+          <button class="chap-subtab" data-cview="viewCq" type="button">📐 সৃজনশীল (CQ) <span class="badge-cnt" id="cntCq">০</span></button>
+        </div>
+      </div>
+      <!-- ==================== PORTAL HOME VIEW (REDWAN'S METHOD STYLE) ==================== -->
+      <section id="viewPortalHome" class="view-panel active">
+        <div class="portal-hero">
+          <div>
+            <div class="portal-live-pill"><span class="portal-live-dot"></span> IGNITION ACADEMY • HSC বিজ্ঞান লাইভ পোর্টাল</div>
+            <h2>পড়াশোনা হোক গোছানো,<br /><span>প্রস্তুতি হোক আত্মবিশ্বাসের</span></h2>
+            <p class="portal-hero-sub">
+              প্রতিটি অধ্যায়ের গোছানো ওয়ান-শট ভিডিও ক্লাস, ২০০+ বোর্ড ও অ্যাডমিশন MCQ, সৃজনশীল, ইন্টারঅ্যাক্টিভ 2D ল্যাব এবং অধ্যায় শেষেই নির্ধারিত সময়ের লাইভ পরীক্ষা ও রিয়েল-টাইম লিডারবোর্ড।
+            </p>
+            <div class="portal-cta-row">
+              <button type="button" class="portal-btn-primary" data-jump="viewMcq">✅ MCQ ব্যাংক শুরু করো</button>
+              <button type="button" class="portal-btn-ghost" data-jump="viewExam">⏱️ লাইভ মডেল টেস্ট দাও</button>
+              <button type="button" class="portal-btn-ghost" data-jump="viewLeaderboard">🏆 লিডারবোর্ড দেখো</button>
+            </div>
+          </div>
+
+          <div class="portal-featured-card">
+            <div class="portal-featured-top">
+              <span class="portal-badge-live">🟢 LIVE NOW</span>
+              <span style="font-size:0.76rem; color:var(--text-2);">HSC রসায়ন ১ম পত্র</span>
+            </div>
+            <h3 style="font-size:1.12rem; color:var(--text-0); margin-bottom:4px;">অধ্যায় ২: গুণগত রসায়ন (Qualitative Chemistry)</h3>
+            <p style="font-size:0.82rem; color:var(--text-2);">সম্পূর্ণ বোর্ড + অ্যাডমিশন প্রস্তুতি — নোট, ল্যাব, ভিডিও, MCQ ও লাইভ পরীক্ষা।</p>
+            <div class="portal-mini-grid">
+              <div class="portal-mini-stat"><b id="homeCntMcq">২০০</b><span>MCQ ব্যাংক</span></div>
+              <div class="portal-mini-stat"><b id="homeCntSq">১২০</b><span>ক ও খ (SQ)</span></div>
+              <div class="portal-mini-stat"><b id="homeCntCq">৪০</b><span>সৃজনশীল CQ</span></div>
+              <div class="portal-mini-stat"><b id="homeCntTopics">১৭</b><span>টপিক নোট</span></div>
+              <div class="portal-mini-stat"><b id="homeCntLabs">৮</b><span>2D ল্যাব</span></div>
+              <div class="portal-mini-stat"><b id="homeCntVideos">৩</b><span>ওয়ান-শট ক্লাস</span></div>
+            </div>
+            <button type="button" class="portal-btn-primary" style="width:100%; justify-content:center;" data-jump="viewChapter">📖 লার্ন ডেস্কে প্রবেশ করো →</button>
+          </div>
+        </div>
+
+        <!-- Subject Strip -->
+        <div class="subject-strip" aria-label="Subjects">
+          <button type="button" class="subject-pill live" data-jump="viewChapter">⚗️ রসায়ন ১ম পত্র <span class="portal-badge-live">LIVE</span></button>
+          <button type="button" class="subject-pill" data-jump="viewCourses">⚛️ পদার্থবিজ্ঞান ১ম পত্র <span class="portal-badge-soon">শীঘ্রই</span></button>
+          <button type="button" class="subject-pill" data-jump="viewCourses">📐 উচ্চতর গণিত ১ম পত্র <span class="portal-badge-soon">শীঘ্রই</span></button>
+          <button type="button" class="subject-pill" data-jump="viewCourses">🧬 জীববিজ্ঞান ১ম পত্র <span class="portal-badge-soon">শীঘ্রই</span></button>
+          <button type="button" class="subject-pill" data-jump="viewCourses">🧪 রসায়ন ২য় পত্র <span class="portal-badge-soon">শীঘ্রই</span></button>
+        </div>
+
+        <!-- Feature Bento Grid -->
+        <div class="portal-section">
+          <div class="portal-sec-head">
+            <div>
+              <h3>🚀 প্রস্তুতি হোক সেরাদের সাথে, যাচাই করো নিজেকে</h3>
+              <div class="portal-sec-sub">একটি পোর্টালেই ক্লাস, প্র্যাকটিস শীট, ইন্টারঅ্যাক্টিভ ল্যাব ও লাইভ পরীক্ষা</div>
+            </div>
+          </div>
+          <div class="bento-grid">
+            <div class="bento-card" data-jump="viewVideos">
+              <div class="bento-icon">🎥</div>
+              <div>
+                <h4>ওয়ান-শট ভিডিও ক্লাস</h4>
+                <p>গুণগত রসায়নের পূর্ণাঙ্গ ওয়ান-শট, CQ ও MCQ প্রস্তুতির ৩টি বাছাইকৃত ক্লাস এক জায়গায়।</p>
+              </div>
+              <span class="bento-link">ক্লাস দেখো →</span>
+            </div>
+            <div class="bento-card" data-jump="viewMcq">
+              <div class="bento-icon">✅</div>
+              <div>
+                <h4>প্র্যাকটিস শীট ও প্রশ্নব্যাংক</h4>
+                <p>২০০টি MCQ, ১২০টি ক-খ প্রশ্ন ও ৪০টি গাণিতিক সৃজনশীল ব্যাখ্যাসহ সাজানো।</p>
+              </div>
+              <span class="bento-link">অনুশীলন শুরু করো →</span>
+            </div>
+            <div class="bento-card" data-jump="viewLabs">
+              <div class="bento-icon">🧪</div>
+              <div>
+                <h4>৮টি ইন্টারঅ্যাক্টিভ 2D ল্যাব</h4>
+                <p>বোর মডেল, বর্ণালি, অরবিটাল, শিখা পরীক্ষা ও ক্রোমাটোগ্রাফি সরাসরি স্ক্রিনে হাতে-কলমে দেখো।</p>
+              </div>
+              <span class="bento-link">ল্যাব চালু করো →</span>
+            </div>
+            <div class="bento-card" data-jump="viewExam">
+              <div class="bento-icon">⏱️</div>
+              <div>
+                <h4>টাইমড পরীক্ষা ও লাইভ র‍্যাঙ্কিং</h4>
+                <p>নেগেটিভ মার্কিংসহ পরীক্ষা দাও, সাথে সাথে সলভ দেখো আর ৭ দিনের লাইভ মেধাতালিকায় নাম ওঠাও।</p>
+              </div>
+              <span class="bento-link">পরীক্ষা দাও →</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Top-3 Podium Preview -->
+        <div class="portal-section">
+          <div class="portal-sec-head">
+            <div>
+              <h3>🏆 সপ্তাহের সেরা শিক্ষার্থী (Live Leaderboard)</h3>
+              <div class="portal-sec-sub">সর্বশেষ ৭ দিনের মডেল টেস্টের ওপর ভিত্তি করে স্বয়ংক্রিয় র‍্যাঙ্কিং</div>
+            </div>
+            <button type="button" class="pill-btn ai-btn" data-jump="viewLeaderboard">সম্পূর্ণ লিডারবোর্ড দেখো →</button>
+          </div>
+          <div id="homePodiumBox" class="podium-grid"></div>
+        </div>
+
+        <!-- E-Books & Study Sheets -->
+        <div class="portal-section">
+          <div class="portal-sec-head">
+            <div>
+              <h3>📑 পড়াশোনাকে সহজ করতে শর্ট নোটস ও শীট</h3>
+              <div class="portal-sec-sub">এক ক্লিকেই অধ্যায়ের সম্পূর্ণ নোট, সূত্র ও বোর্ড প্রশ্ন শীট</div>
+            </div>
+          </div>
+          <div class="ebook-grid">
+            <div class="ebook-card" data-jump="viewChapter">
+              <span class="portal-badge-live">ফ্রি নোট</span>
+              <h4>📖 গুণগত রসায়ন — সম্পূর্ণ পাঠ্যবই ও সূত্র</h4>
+              <p>১৭টি টপিক, ৩৮টি সেকশন ও ২২টি গুরুত্বপূর্ণ চার্ট।</p>
+            </div>
+            <div class="ebook-card" data-jump="viewMcq">
+              <span class="portal-badge-live">প্র্যাকটিস শীট</span>
+              <h4>✅ ২০০টি বোর্ড ও অ্যাডমিশন MCQ</h4>
+              <p>টপিকভিত্তিক ফিল্টার ও তাৎক্ষণিক ব্যাখ্যাসহ।</p>
+            </div>
+            <div class="ebook-card" data-jump="viewSq">
+              <span class="portal-badge-live">ক ও খ শীট</span>
+              <h4>📝 ১২০টি জ্ঞান ও অনুধাবনমূলক প্রশ্ন</h4>
+              <p>বোর্ড পরীক্ষার কমন প্রশ্নগুলোর নির্ভুল উত্তর।</p>
+            </div>
+            <div class="ebook-card" data-jump="viewCq">
+              <span class="portal-badge-live">CQ সলভ শীট</span>
+              <h4>📐 ৪০টি সৃজনশীল (CQ) ও গাণিতিক সমাধান</h4>
+              <p>ধাপে ধাপে যাচাইকৃত গাণিতিক ও তাত্ত্বিক সমাধান।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teacher Panel -->
+        <div class="portal-section">
+          <div class="portal-sec-head">
+            <div>
+              <h3>👨‍🏫 Ignition Academy টিচার প্যানেল</h3>
+              <div class="portal-sec-sub">অভিজ্ঞ মেন্টরশিপ ও গোছানো দিকনির্দেশনা</div>
+            </div>
+          </div>
+          <div class="instructor-grid">
+            <div class="instructor-card">
+              <img id="portalFounderImg" class="instructor-avatar" alt="Ashikur Rahman Alvi" />
+              <div class="instructor-info">
+                <h4>Ashikur Rahman Alvi</h4>
+                <div class="inst-role">Founder & Lead Mentor, Ignition Academy</div>
+                <p>B.Sc in Mechanical Engineering, SUST — HSC Science কনসেপ্ট, বোর্ড ও অ্যাডমিশন গাইডলাইন।</p>
+              </div>
+            </div>
+            <div class="instructor-card">
+              <div class="instructor-avatar-placeholder">🎓</div>
+              <div class="instructor-info">
+                <h4>বিষয়ভিত্তিক টিচার প্যানেল</h4>
+                <div class="inst-role">Physics • Chemistry • Higher Math • Biology</div>
+                <p>নতুন অধ্যায় ও কোর্স যুক্ত হওয়ার সাথে সাথে বিষয়ভিত্তিক শিক্ষকদের প্রোফাইল এখানে যুক্ত হবে।</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="portal-section">
+          <div class="portal-sec-head">
+            <div><h3>❓ সাধারণ প্রশ্নোত্তর (FAQ)</h3></div>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>লাইভ মডেল টেস্টের রেজাল্ট ও র‍্যাঙ্কিং কীভাবে কাজ করে? <span>▾</span></summary>
+              <p>তুমি মডেল টেস্ট জমা দেওয়ার সাথে সাথেই তোমার স্কোর, সময় ও নির্ভুলতা স্বয়ংক্রিয়ভাবে Ignition Academy-এর লাইভ ডেটাবেসে যুক্ত হয় এবং ৭ দিনের মেধাতালিকায় র‍্যাঙ্ক দেখা যায়।</p>
+            </details>
+            <details class="faq-item">
+              <summary>ফোনে অ্যাপের মতো কীভাবে ব্যবহার করবো? <span>▾</span></summary>
+              <p>ব্রাউজারের মেনু থেকে <strong>Add to Home screen</strong> (হোম স্ক্রিনে যোগ করুন) চাপলেই এটি ফোনে একটি অ্যাপের মতো পূর্ণ স্ক্রিনে খুলবে।</p>
+            </details>
+            <details class="faq-item">
+              <summary>অন্যান্য অধ্যায় ও বিষয় কবে যুক্ত হবে? <span>▾</span></summary>
+              <p>এই পোর্টালটি বহু-বিষয় কাঠামোতে তৈরি। নতুন অধ্যায়ের ডেটা প্রস্তুত হলেই <strong>কোর্স ও অধ্যায়</strong> সেকশনে সরাসরি লাইভ করে দেওয়া হবে।</p>
+            </details>
+          </div>
+        </div>
+
+        <!-- Portal Footer -->
+        <div class="portal-footer">
+          <div>
+            <strong style="color:var(--text-0); font-size:0.96rem;">Ignition Academy — HSC Science Portal</strong>
+            <div style="font-size:0.78rem; color:var(--text-2); margin-top:2px;">CREATOR: ERC-YAN • CO-CREATOR: ERC-AIZEN</div>
+          </div>
+          <div class="portal-footer-links">
+            <button type="button" data-jump="viewCourses">কোর্সসমূহ</button>
+            <button type="button" data-jump="viewMcq">MCQ ব্যাংক</button>
+            <button type="button" data-jump="viewExam">মডেল টেস্ট</button>
+            <button type="button" data-jump="viewLeaderboard">লিডারবোর্ড</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== COURSES & CHAPTERS CATALOG VIEW (FOLDER STYLE) ==================== -->
+      <section id="viewCourses" class="view-panel">
+        <div id="coursesLevelSubjects">
+          <div class="hero-banner">
+            <h2>📚 কোর্স ও অধ্যায় — বিষয়ভিত্তিক ফোল্ডার</h2>
+            <p style="color:var(--text-1); font-size:0.9rem; margin-top:4px;">প্রথমে বিষয় নির্বাচন করো, এরপর অধ্যায়ের ফোল্ডারে ঢুকে সেই অধ্যায়ের MCQ, পাঠ্যবই, ভিডিও, ল্যাব, SQ ও CQ পাবে।</p>
+          </div>
+          <div class="folder-grid" id="subjectFoldersGrid"></div>
+        </div>
+
+        <div id="coursesLevelChapters" class="hidden">
+          <div class="folder-crumb-bar">
+            <div class="folder-crumb-path">
+              <button type="button" class="pill-btn" id="backToSubjectsBtn" style="padding:5px 11px; font-size:0.8rem;">← সব বিষয়</button>
+              <span style="color:var(--text-2);">📚 কোর্স ও অধ্যায় ›</span>
+              <strong id="activeSubjectFolderTitle">রসায়ন ১ম পত্র</strong>
+            </div>
+            <span class="portal-badge-live" id="activeSubjectLiveBadge">১টি অধ্যায় লাইভ</span>
+          </div>
+          <div class="folder-grid" id="chapterFoldersGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PUBLIC LIVE LEADERBOARD VIEW ==================== -->
+      <section id="viewLeaderboard" class="view-panel">
+        <div class="hero-banner">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+            <div>
+              <h2>🏆 লাইভ লিডারবোর্ড ও মেধাতালিকা</h2>
+              <p style="color:var(--text-1); font-size:0.88rem; margin-top:4px;" id="lbCatSubtitle">সার্বিক, অধ্যায়ভিত্তিক, বিষয়ভিত্তিক, অল-চ্যাপ্টার মিক্স ও টপিকভিত্তিক ৭ দিনের রিয়েল-টাইম র‍্যাঙ্কিং।</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="pill-btn" id="lbRefreshBtn">🔄 রিফ্রেশ</button>
+              <button type="button" class="portal-btn-primary" style="padding:8px 14px;" data-jump="viewExam">🚀 পরীক্ষা দাও</button>
+            </div>
+          </div>
+          <div class="rank-cat-tabs" id="lbCatTabs">
+            <button type="button" class="rank-cat-btn active" data-rcat="overall">🏆 সার্বিক র‍্যাঙ্কিং</button>
+            <button type="button" class="rank-cat-btn" data-rcat="chapter">📘 অধ্যায়ভিত্তিক</button>
+            <button type="button" class="rank-cat-btn" data-rcat="subject">📚 বিষয়ভিত্তিক</button>
+            <button type="button" class="rank-cat-btn" data-rcat="all_mix">🔀 অল-চ্যাপ্টার মিক্স</button>
+            <button type="button" class="rank-cat-btn" data-rcat="topic">🎯 টপিকভিত্তিক</button>
+          </div>
+          <div class="rank-filter-bar hidden" id="lbScopeFilters">
+            <select class="select-input" id="lbSubjFilter"></select>
+            <select class="select-input" id="lbChapFilter"></select>
+            <select class="select-input" id="lbTopicFilter"></select>
+          </div>
+          <div class="hero-stats" id="lbStatsBox"></div>
+        </div>
+        <div id="lbPodiumBox" class="podium-grid" style="margin-bottom:16px;"></div>
+        <div class="filter-bar">
+          <input class="search-input" id="lbSearchInput" type="search" placeholder="নাম, রোল/ব্যাচ, বিষয় বা অধ্যায় দিয়ে খুঁজুন..." />
+        </div>
+        <div class="q-card" style="overflow-x:auto;">
+          <div id="lbTableBox"></div>
+        </div>
+      </section>
       <!-- CHAPTER READER VIEW -->
       <section id="viewChapter" class="view-panel">
         <div class="hero-banner">
@@ -807,7 +1360,7 @@
       </section>
 
       <!-- MCQ BANK VIEW -->
-      <section id="viewMcq" class="view-panel active">
+      <section id="viewMcq" class="view-panel">
         <div class="filter-bar">
           <input class="search-input" id="mcqSearchInput" type="search" placeholder="MCQ প্রশ্ন বা বোর্ড খুঁজুন..." />
           <select class="select-input" id="mcqTopicFilter"></select>
@@ -819,26 +1372,57 @@
       <!-- PRO TIMED HSC MCQ MODEL TEST VIEW -->
       <section id="viewExam" class="view-panel">
         <div class="exam-setup" id="examSetupBox">
-          <h2>⏱️ Pro Timed HSC MCQ মডেল টেস্ট</h2>
-          <p style="color: var(--text-2); font-size: 0.9rem;">প্রতিটি প্রশ্নের জন্য ১ মিনিট সময়। নেগেটিভ মার্কিং (-০.২৫) চালু বা বন্ধ রেখে বোর্ড/অ্যাডমিশন স্টাইলে পরীক্ষা দাও।</p>
-          <div class="filter-bar" style="margin-bottom: 4px;">
+          <h2>⏱️ Pro Multi-Subject HSC MCQ মডেল টেস্ট</h2>
+          <p style="color: var(--text-2); font-size: 0.9rem;">১টি টপিক, নির্বাচিত একাধিক টপিক, সম্পূর্ণ অধ্যায়, বিষয়ের পড়া অধ্যায়সমূহ অথবা সব বিষয়ের মিক্স—তোমার পছন্দমতো পরীক্ষা দাও।</p>
+          <div class="filter-bar" style="margin-bottom: 6px;">
             <input class="search-input" id="examStudentName" type="text" maxlength="60" placeholder="তোমার পূর্ণ নাম লিখো (র‍্যাঙ্কিংয়ের জন্য আবশ্যক)..." />
             <input class="search-input" id="examStudentRoll" type="text" maxlength="32" placeholder="রোল / ব্যাচ (ঐচ্ছিক, যেমন: HSC-27)" style="max-width: 240px;" />
           </div>
+
+          <div class="exam-mode-tabs" id="examModeTabs" role="tablist" aria-label="Exam Mode">
+            <button type="button" class="exam-mode-btn active" data-emode="chapter">📘 ১টি অধ্যায়</button>
+            <button type="button" class="exam-mode-btn" data-emode="topic">🎯 ১টি টপিক</button>
+            <button type="button" class="exam-mode-btn" data-emode="multi_topic">☑️ একাধিক টপিক</button>
+            <button type="button" class="exam-mode-btn" data-emode="subject">📚 বিষয়ভিত্তিক (পড়া অধ্যায়)</button>
+            <button type="button" class="exam-mode-btn" data-emode="all_mix">🔀 অল-চ্যাপ্টার মিক্স</button>
+          </div>
+
+          <div class="exam-scope-panel" id="examScopePanel">
+            <div class="filter-bar" style="margin-bottom: 8px;" id="examScopeSelectRow">
+              <select class="select-input" id="examSubjectSelect" aria-label="বিষয় নির্বাচন"></select>
+              <select class="select-input" id="examChapterSelect" aria-label="অধ্যায় নির্বাচন"></select>
+              <select class="select-input" id="examTopicSelect" aria-label="টপিক নির্বাচন"></select>
+            </div>
+            <div id="examChecklistWrap" class="hidden">
+              <div class="exam-check-head">
+                <strong id="examChecklistTitle">টপিক / অধ্যায় নির্বাচন করো:</strong>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="pill-btn" id="examCheckAllBtn" style="padding:4px 10px; font-size:0.78rem;">✓ সব সিলেক্ট</button>
+                  <button type="button" class="pill-btn" id="examCheckClearBtn" style="padding:4px 10px; font-size:0.78rem;">✕ ক্লিয়ার</button>
+                </div>
+              </div>
+              <div class="exam-check-grid" id="examChecklistGrid"></div>
+            </div>
+            <div style="margin-top:10px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+              <span class="exam-pool-badge" id="examPoolBadge">উপলব্ধ প্রশ্ন: ২০০টি MCQ</span>
+              <span style="font-size:0.78rem; color:var(--text-2);" id="examModeHint">সম্পূর্ণ অধ্যায়ের সব টপিক থেকে এলোমেলো প্রশ্ন আসবে।</span>
+            </div>
+          </div>
+
           <div class="filter-bar">
             <select class="select-input" id="examCountSelect">
+              <option value="10">১০টি MCQ (১০ মিনিট)</option>
               <option value="15">১৫টি MCQ (১৫ মিনিট)</option>
               <option value="25" selected>২৫টি MCQ (২৫ মিনিট)</option>
               <option value="50">৫০টি MCQ (৫০ মিনিট)</option>
               <option value="100">১০০টি MCQ (১০০ মিনিট)</option>
             </select>
-            <select class="select-input" id="examTopicSelect"></select>
             <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; cursor: pointer;">
               <input type="checkbox" id="examNegToggle" checked /> নেগেটিভ মার্কিং (-০.২৫)
             </label>
           </div>
           <div>
-            <button class="lock-btn" id="examStartBtn" type="button" style="max-width: 240px;">🚀 পরীক্ষা শুরু করো</button>
+            <button class="lock-btn" id="examStartBtn" type="button" style="max-width: 260px;">🚀 পরীক্ষা শুরু করো</button>
           </div>
           <div id="examHistoryBox"></div>
         </div>
@@ -876,10 +1460,23 @@
           <div class="hero-stats" id="ownerResStats"></div>
         </div>
 
+        <div class="rank-cat-tabs" id="ownerCatTabs">
+          <button type="button" class="rank-cat-btn active" data-orcat="overall">🏆 সার্বিক র‍্যাঙ্কিং</button>
+          <button type="button" class="rank-cat-btn" data-orcat="chapter">📘 অধ্যায়ভিত্তিক</button>
+          <button type="button" class="rank-cat-btn" data-orcat="subject">📚 বিষয়ভিত্তিক</button>
+          <button type="button" class="rank-cat-btn" data-orcat="all_mix">🔀 অল-চ্যাপ্টার মিক্স</button>
+          <button type="button" class="rank-cat-btn" data-orcat="topic">🎯 টপিকভিত্তিক</button>
+        </div>
+        <div class="rank-filter-bar hidden" id="ownerScopeFilters">
+          <select class="select-input" id="ownerSubjFilter"></select>
+          <select class="select-input" id="ownerChapFilter"></select>
+          <select class="select-input" id="ownerTopicFilter"></select>
+        </div>
+
         <div id="ownerPodiumBox" class="owner-podium"></div>
 
         <div class="filter-bar">
-          <input class="search-input" id="ownerResSearch" type="search" placeholder="শিক্ষার্থীর নাম, রোল/ব্যাচ বা টপিক খুঁজুন..." />
+          <input class="search-input" id="ownerResSearch" type="search" placeholder="শিক্ষার্থীর নাম, রোল/ব্যাচ, বিষয় বা অধ্যায় খুঁজুন..." />
         </div>
 
         <div class="sec-card" style="margin-top:0;">
@@ -1328,12 +1925,14 @@
       document.getElementById("lockNowBtn").addEventListener("click", () => {
         isOwner = false;
         if (typeof window.stopOwnerLivePoll === "function") window.stopOwnerLivePoll();
+        if (typeof window.stopPublicLbPoll === "function") window.stopPublicLbPoll();
         if (typeof window.resetModelTestView === "function") window.resetModelTestView();
         const ownerNavTab = document.getElementById("navOwnerResults");
         if (ownerNavTab) ownerNavTab.classList.add("hidden");
-        document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.view === "viewMcq"));
-        document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === "viewMcq"));
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.view === "viewPortalHome"));
+        document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === "viewPortalHome"));
         document.getElementById("aiDrawer").classList.remove("open");
+        const wsBarLk = document.getElementById("chapterWorkspaceBar"); if (wsBarLk) wsBarLk.classList.add("hidden");
         appShell.classList.add("hidden");
         lockScreen.classList.remove("hidden");
         setLockTab("student");
@@ -1408,7 +2007,7 @@
         populateTopicSelect(document.getElementById("sqTopicFilter"), true);
         populateTopicSelect(document.getElementById("cqTopicFilter"), true);
         populateTopicSelect(document.getElementById("mcqTopicFilter"), true);
-        populateTopicSelect(document.getElementById("examTopicSelect"), true);
+        if (typeof populateExamTopicsForChapter === "function") { populateExamTopicsForChapter(); if (typeof updateExamPoolBadge === "function") updateExamPoolBadge(); }
         populateTopicSelect(document.getElementById("aiGenTopic"), false);
 
         renderTopicList();
@@ -1861,7 +2460,7 @@
           if (rawObj && typeof rawObj === "object") {
             Object.keys(rawObj).forEach(k => {
               const r = rawObj[k];
-              if (!r || typeof r.ts !== "number" || (now - r.ts) > RESULT_TTL_MS || (now - r.ts) < 0) {
+              if (!r || typeof r.ts !== "number" || (now - r.ts) > RESULT_TTL_MS || (r.ts - now) > 86400000) {
                 expiredIds.push(k);
               } else {
                 if (!r.id) r.id = k;
@@ -1954,6 +2553,364 @@
       }
       window.resetModelTestView = resetModelTestView;
 
+      // ==================== MULTI-SUBJECT EXAM & 5-CATEGORY RANKING ENGINE ====================
+      const EXAM_MODE_META = {
+        chapter: { label: "অধ্যায় পরীক্ষা", hint: "নির্বাচিত ১টি সম্পূর্ণ অধ্যায়ের সব টপিক থেকে এলোমেলো প্রশ্ন আসবে।" },
+        topic: { label: "টপিক পরীক্ষা", hint: "নির্বাচিত অধ্যায়ের মাত্র ১টি নির্দিষ্ট টপিক থেকে প্রশ্ন আসবে।" },
+        multi_topic: { label: "একাধিক টপিক", hint: "একই অধ্যায়ের তুমি যে কয়টি টপিক পড়েছো, সেগুলো টিক দিয়ে পরীক্ষা দাও।" },
+        subject: { label: "বিষয়ভিত্তিক পরীক্ষা", hint: "১টি বিষয়ের সব বা তোমার পড়া নির্বাচিত অধ্যায়গুলো টিক দিয়ে পরীক্ষা দাও।" },
+        all_mix: { label: "অল-চ্যাপ্টার মিক্স", hint: "সব বিষয়ের লাইভ অধ্যায়গুলো মিলিয়ে পূর্ণাঙ্গ মিক্স মডেল টেস্ট দাও।" }
+      };
+
+      function getRegistry() {
+        return Array.isArray(window.SUBJECT_REGISTRY) && window.SUBJECT_REGISTRY.length
+          ? window.SUBJECT_REGISTRY
+          : [{
+              id: "chem1", name: "রসায়ন ১ম পত্র (Chemistry 1st Paper)", shortName: "রসায়ন ১ম পত্র", icon: "⚗️",
+              chapters: [{ id: "chem1_ch2", number: "অধ্যায় ২", title: "গুণগত রসায়ন (Qualitative Chemistry)", live: true, topicsKey: "CHAPTER_TOPICS", mcqKey: "MCQ_DATA" }]
+            }];
+      }
+      function getSubjectById(sid) {
+        return getRegistry().find(s => s.id === sid) || getRegistry()[0];
+      }
+      function getChapterById(cid) {
+        for (const s of getRegistry()) {
+          const ch = (s.chapters || []).find(c => c.id === cid);
+          if (ch) return { subject: s, chapter: ch };
+        }
+        const s0 = getRegistry()[0];
+        return { subject: s0, chapter: s0.chapters[0] };
+      }
+      function getChapterTopics(ch) {
+        if (!ch || !ch.live || !ch.topicsKey) return [];
+        const arr = window[ch.topicsKey];
+        return Array.isArray(arr) ? arr : [];
+      }
+      function getChapterMcqs(ch) {
+        if (!ch || !ch.live || !ch.mcqKey) return [];
+        const arr = window[ch.mcqKey];
+        return Array.isArray(arr) ? arr : [];
+      }
+      function getAllLiveChapters() {
+        const list = [];
+        getRegistry().forEach(s => {
+          (s.chapters || []).forEach(ch => {
+            if (ch.live && getChapterMcqs(ch).length) list.push({ subject: s, chapter: ch });
+          });
+        });
+        return list;
+      }
+
+      function normalizeExamRecord(r) {
+        if (!r || typeof r !== "object") return r;
+        const examMode = r.examMode || ((r.topicId && r.topicId !== "ALL") ? "topic" : "chapter");
+        const subjectId = r.subjectId || "chem1";
+        const subjectLabel = r.subjectLabel || "রসায়ন ১ম পত্র";
+        const chapterIds = Array.isArray(r.chapterIds) && r.chapterIds.length ? r.chapterIds : ["chem1_ch2"];
+        const chapterLabel = r.chapterLabel || "অধ্যায় ২: গুণগত রসায়ন";
+        const topicIds = Array.isArray(r.topicIds) ? r.topicIds : (r.topicId && r.topicId !== "ALL" ? [r.topicId] : []);
+        const examModeLabel = r.examModeLabel || (EXAM_MODE_META[examMode] ? EXAM_MODE_META[examMode].label : "মডেল টেস্ট");
+        return Object.assign({}, r, {
+          examMode, examModeLabel, subjectId, subjectLabel, chapterIds, chapterLabel, topicIds
+        });
+      }
+
+      function computeCategoryRanking(rawRecords, category, filters) {
+        const recs = (Array.isArray(rawRecords) ? rawRecords : []).map(normalizeExamRecord);
+        const f = filters || {};
+
+        if (category === "overall") {
+          const byStudent = new Map();
+          recs.forEach(r => {
+            const key = (r.name || "").trim().toLowerCase() + "|" + (r.roll || "").trim().toLowerCase();
+            if (!byStudent.has(key)) {
+              byStudent.set(key, {
+                id: r.id,
+                name: r.name,
+                roll: r.roll || "—",
+                examsCount: 0,
+                totalScore: 0,
+                totalMax: 0,
+                pctSum: 0,
+                bestPct: 0,
+                timeSum: 0,
+                latestTs: 0,
+                latestDate: r.date || "",
+                daysLeft: r.daysLeft || 7,
+                subjectsSet: new Set()
+              });
+            }
+            const agg = byStudent.get(key);
+            agg.examsCount += 1;
+            agg.totalScore += Number(r.score) || 0;
+            agg.totalMax += Number(r.total) || 0;
+            agg.pctSum += Number(r.pct) || 0;
+            if ((Number(r.pct) || 0) > agg.bestPct) agg.bestPct = Number(r.pct) || 0;
+            agg.timeSum += Number(r.timeSec) || 0;
+            if ((r.ts || 0) >= agg.latestTs) { agg.latestTs = r.ts || 0; agg.latestDate = r.date || ""; agg.daysLeft = r.daysLeft || 7; }
+            if (r.subjectLabel) agg.subjectsSet.add(r.subjectLabel);
+          });
+          const rows = [...byStudent.values()].map(a => ({
+            id: a.id,
+            name: a.name,
+            roll: a.roll,
+            isAggregated: true,
+            examsCount: a.examsCount,
+            score: Number(a.totalScore.toFixed(2)),
+            total: a.totalMax,
+            pct: Number((a.pctSum / Math.max(1, a.examsCount)).toFixed(1)),
+            bestPct: Number(a.bestPct.toFixed(1)),
+            timeSec: Math.round(a.timeSum / Math.max(1, a.examsCount)),
+            date: a.latestDate,
+            daysLeft: a.daysLeft,
+            examModeLabel: toBnNum(a.examsCount) + "টি পরীক্ষা",
+            subjectLabel: [...a.subjectsSet].slice(0, 2).join(", ") || "সব বিষয়",
+            chapterLabel: "সর্বমোট স্কোর",
+            topicLabel: toBnNum(a.examsCount) + "টি পরীক্ষায় গড় " + toBnNum((a.pctSum / Math.max(1, a.examsCount)).toFixed(1)) + "%"
+          }));
+          rows.sort((a, b) => (b.score - a.score) || (b.pct - a.pct) || (a.timeSec - b.timeSec));
+          return rows.map((r, i) => Object.assign({}, r, { rank: i + 1 }));
+        }
+
+        let filtered = recs;
+        if (category === "chapter") {
+          const cid = f.chapterId || "chem1_ch2";
+          filtered = recs.filter(r => r.chapterIds.includes(cid) && (r.examMode === "chapter" || r.examMode === "multi_topic" || r.examMode === "topic"));
+        } else if (category === "subject") {
+          const sid = f.subjectId || "chem1";
+          filtered = recs.filter(r => r.subjectId === sid && (r.examMode === "subject" || r.examMode === "chapter"));
+        } else if (category === "all_mix") {
+          filtered = recs.filter(r => r.examMode === "all_mix" || r.chapterIds.length > 1);
+        } else if (category === "topic") {
+          const cid = f.chapterId || "chem1_ch2";
+          const tid = f.topicId || "ALL";
+          filtered = recs.filter(r => {
+            if (!r.chapterIds.includes(cid)) return false;
+            if (tid === "ALL") return r.examMode === "topic" || r.examMode === "multi_topic";
+            return r.topicIds.includes(tid) || r.topicId === tid;
+          });
+        }
+        filtered.sort((a, b) => (b.score - a.score) || (b.pct - a.pct) || (a.timeSec - b.timeSec) || ((a.ts || 0) - (b.ts || 0)));
+        return filtered.map((r, i) => Object.assign({}, r, { rank: i + 1 }));
+      }
+
+      // ---- 5-MODE EXAM BUILDER STATE & UI ----
+      let activeExamMode = "chapter";
+
+      function initExamBuilderSelectors() {
+        const subjSel = document.getElementById("examSubjectSelect");
+        if (!subjSel) return;
+        subjSel.innerHTML = getRegistry().map(s => {
+          const liveCnt = s.chapters.filter(c => c.live).length;
+          return `<option value="${s.id}">${s.icon} ${s.shortName}${liveCnt ? " (LIVE)" : " (শীঘ্রই)"}</option>`;
+        }).join("");
+        subjSel.value = "chem1";
+        populateExamChapters();
+        renderExamScopeUI();
+      }
+
+      function populateExamChapters() {
+        const subjSel = document.getElementById("examSubjectSelect");
+        const chapSel = document.getElementById("examChapterSelect");
+        if (!subjSel || !chapSel) return;
+        const subj = getSubjectById(subjSel.value);
+        chapSel.innerHTML = (subj.chapters || []).map(ch =>
+          `<option value="${ch.id}">${ch.number}: ${ch.title}${ch.live ? " ✓" : " (শীঘ্রই)"}</option>`
+        ).join("");
+        const liveCh = (subj.chapters || []).find(c => c.live) || subj.chapters[0];
+        if (liveCh) chapSel.value = liveCh.id;
+        populateExamTopicsForChapter();
+      }
+
+      function populateExamTopicsForChapter() {
+        const chapSel = document.getElementById("examChapterSelect");
+        const topSel = document.getElementById("examTopicSelect");
+        if (!chapSel || !topSel) return;
+        const { chapter } = getChapterById(chapSel.value);
+        const tList = getChapterTopics(chapter);
+        if (!tList.length) {
+          topSel.innerHTML = `<option value="">এই অধ্যায়ের প্রশ্ন শীঘ্রই যুক্ত হবে</option>`;
+        } else {
+          topSel.innerHTML = tList.map((t, i) => `<option value="${t.id}">${toBnNum(i + 1)}. ${t.title}</option>`).join("");
+        }
+      }
+
+      function updateExamPoolBadge() {
+        const badge = document.getElementById("examPoolBadge");
+        if (!badge) return;
+        const scope = getSelectedExamScope();
+        badge.textContent = "উপলব্ধ প্রশ্ন: " + toBnNum(scope.eligible.length) + "টি MCQ";
+        badge.style.color = scope.eligible.length ? "var(--green)" : "var(--gold)";
+      }
+
+      function renderExamScopeUI() {
+        const subjSel = document.getElementById("examSubjectSelect");
+        const chapSel = document.getElementById("examChapterSelect");
+        const topSel = document.getElementById("examTopicSelect");
+        const chkWrap = document.getElementById("examChecklistWrap");
+        const chkTitle = document.getElementById("examChecklistTitle");
+        const chkGrid = document.getElementById("examChecklistGrid");
+        const hintEl = document.getElementById("examModeHint");
+        if (!subjSel || !chapSel || !topSel || !chkWrap) return;
+
+        if (hintEl && EXAM_MODE_META[activeExamMode]) hintEl.textContent = EXAM_MODE_META[activeExamMode].hint;
+
+        subjSel.classList.toggle("hidden", activeExamMode === "all_mix");
+        chapSel.classList.toggle("hidden", activeExamMode === "subject" || activeExamMode === "all_mix");
+        topSel.classList.toggle("hidden", activeExamMode !== "topic");
+
+        const needsChecklist = activeExamMode === "multi_topic" || activeExamMode === "subject" || activeExamMode === "all_mix";
+        chkWrap.classList.toggle("hidden", !needsChecklist);
+
+        if (activeExamMode === "multi_topic") {
+          const { chapter } = getChapterById(chapSel.value);
+          const tList = getChapterTopics(chapter);
+          chkTitle.textContent = "যে টপিকগুলো পড়েছো সেগুলো নির্বাচন করো (" + chapter.number + "):";
+          chkGrid.innerHTML = tList.length ? tList.map((t, i) => `
+            <label class="exam-check-pill">
+              <input type="checkbox" class="exam-chk-item" value="${t.id}" checked />
+              <span>${toBnNum(i + 1)}. ${t.title}</span>
+            </label>
+          `).join("") : `<div style="color:var(--text-2); font-size:0.84rem;">এই অধ্যায়ের টপিক শীঘ্রই যুক্ত হবে।</div>`;
+        } else if (activeExamMode === "subject") {
+          const subj = getSubjectById(subjSel.value);
+          chkTitle.textContent = subj.shortName + " — পড়া অধ্যায়গুলো নির্বাচন করো:";
+          chkGrid.innerHTML = (subj.chapters || []).map(ch => `
+            <label class="exam-check-pill ${ch.live ? "" : "is-disabled"}">
+              <input type="checkbox" class="exam-chk-item" value="${ch.id}" ${ch.live ? "checked" : "disabled"} />
+              <span>${ch.number}: ${ch.title}${ch.live ? "" : " (শীঘ্রই)"}</span>
+            </label>
+          `).join("");
+        } else if (activeExamMode === "all_mix") {
+          chkTitle.textContent = "সব বিষয়ের অধ্যায়গুলো নির্বাচন করো (Mix Model Test):";
+          const items = [];
+          getRegistry().forEach(s => {
+            (s.chapters || []).forEach(ch => {
+              items.push(`
+                <label class="exam-check-pill ${ch.live ? "" : "is-disabled"}">
+                  <input type="checkbox" class="exam-chk-item" value="${ch.id}" ${ch.live ? "checked" : "disabled"} />
+                  <span>${s.icon} ${s.shortName} • ${ch.number}: ${ch.title}${ch.live ? "" : " (শীঘ্রই)"}</span>
+                </label>
+              `);
+            });
+          });
+          chkGrid.innerHTML = items.join("");
+        }
+
+        if (chkGrid) {
+          chkGrid.querySelectorAll(".exam-chk-item").forEach(cb => cb.addEventListener("change", updateExamPoolBadge));
+        }
+        updateExamPoolBadge();
+      }
+
+      function getSelectedExamScope() {
+        const subjSel = document.getElementById("examSubjectSelect");
+        const chapSel = document.getElementById("examChapterSelect");
+        const topSel = document.getElementById("examTopicSelect");
+
+        if (activeExamMode === "topic") {
+          const { subject, chapter } = getChapterById(chapSel ? chapSel.value : "chem1_ch2");
+          const tid = topSel ? topSel.value : "";
+          const tLabel = topSel && topSel.options[topSel.selectedIndex] ? topSel.options[topSel.selectedIndex].textContent : "টপিক";
+          const eligible = getChapterMcqs(chapter).filter(m => !tid || tid === "ALL" || m.topicId === tid);
+          return {
+            examMode: "topic", examModeLabel: EXAM_MODE_META.topic.label,
+            subjectId: subject.id, subjectLabel: subject.shortName,
+            chapterIds: [chapter.id], chapterLabel: chapter.number + ": " + chapter.title,
+            topicIds: tid ? [tid] : [], topicId: tid || "ALL", topicLabel: tLabel,
+            eligible
+          };
+        }
+        if (activeExamMode === "multi_topic") {
+          const { subject, chapter } = getChapterById(chapSel ? chapSel.value : "chem1_ch2");
+          const checked = [...document.querySelectorAll("#examChecklistGrid .exam-chk-item:checked")].map(x => x.value);
+          const eligible = getChapterMcqs(chapter).filter(m => checked.includes(m.topicId));
+          return {
+            examMode: "multi_topic", examModeLabel: EXAM_MODE_META.multi_topic.label,
+            subjectId: subject.id, subjectLabel: subject.shortName,
+            chapterIds: [chapter.id], chapterLabel: chapter.number + ": " + chapter.title,
+            topicIds: checked, topicId: checked.length === 1 ? checked[0] : "MULTI",
+            topicLabel: toBnNum(checked.length) + "টি নির্বাচিত টপিক",
+            eligible
+          };
+        }
+        if (activeExamMode === "chapter") {
+          const { subject, chapter } = getChapterById(chapSel ? chapSel.value : "chem1_ch2");
+          const eligible = getChapterMcqs(chapter);
+          return {
+            examMode: "chapter", examModeLabel: EXAM_MODE_META.chapter.label,
+            subjectId: subject.id, subjectLabel: subject.shortName,
+            chapterIds: [chapter.id], chapterLabel: chapter.number + ": " + chapter.title,
+            topicIds: [], topicId: "ALL", topicLabel: "সম্পূর্ণ " + chapter.number,
+            eligible
+          };
+        }
+        if (activeExamMode === "subject") {
+          const subj = getSubjectById(subjSel ? subjSel.value : "chem1");
+          const checkedChIds = [...document.querySelectorAll("#examChecklistGrid .exam-chk-item:checked")].map(x => x.value);
+          let eligible = [];
+          const names = [];
+          (subj.chapters || []).forEach(ch => {
+            if (checkedChIds.includes(ch.id)) {
+              eligible = eligible.concat(getChapterMcqs(ch));
+              names.push(ch.number);
+            }
+          });
+          return {
+            examMode: "subject", examModeLabel: EXAM_MODE_META.subject.label,
+            subjectId: subj.id, subjectLabel: subj.shortName,
+            chapterIds: checkedChIds, chapterLabel: names.length ? names.join(", ") : subj.shortName,
+            topicIds: [], topicId: "SUBJECT", topicLabel: subj.shortName + " (" + toBnNum(checkedChIds.length) + "টি অধ্যায়)",
+            eligible
+          };
+        }
+        // all_mix
+        const checkedChIds = [...document.querySelectorAll("#examChecklistGrid .exam-chk-item:checked")].map(x => x.value);
+        let eligible = [];
+        const subjSet = new Set();
+        getRegistry().forEach(s => {
+          (s.chapters || []).forEach(ch => {
+            if (checkedChIds.includes(ch.id)) {
+              eligible = eligible.concat(getChapterMcqs(ch));
+              subjSet.add(s.shortName);
+            }
+          });
+        });
+        return {
+          examMode: "all_mix", examModeLabel: EXAM_MODE_META.all_mix.label,
+          subjectId: "ALL_MIX", subjectLabel: [...subjSet].join(" + ") || "সব বিষয় মিক্স",
+          chapterIds: checkedChIds, chapterLabel: toBnNum(checkedChIds.length) + "টি অধ্যায়ের মিক্স",
+          topicIds: [], topicId: "ALL_MIX", topicLabel: "অল-চ্যাপ্টার মিক্স (" + toBnNum(checkedChIds.length) + " অধ্যায়)",
+          eligible
+        };
+      }
+
+      document.querySelectorAll("#examModeTabs .exam-mode-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#examModeTabs .exam-mode-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeExamMode = btn.dataset.emode || "chapter";
+          renderExamScopeUI();
+        });
+      });
+      const exSubjEl = document.getElementById("examSubjectSelect");
+      if (exSubjEl) exSubjEl.addEventListener("change", () => { populateExamChapters(); renderExamScopeUI(); });
+      const exChapEl = document.getElementById("examChapterSelect");
+      if (exChapEl) exChapEl.addEventListener("change", () => { populateExamTopicsForChapter(); renderExamScopeUI(); });
+      const exTopEl = document.getElementById("examTopicSelect");
+      if (exTopEl) exTopEl.addEventListener("change", updateExamPoolBadge);
+      const exChkAll = document.getElementById("examCheckAllBtn");
+      if (exChkAll) exChkAll.addEventListener("click", () => {
+        document.querySelectorAll("#examChecklistGrid .exam-chk-item:not(:disabled)").forEach(cb => cb.checked = true);
+        updateExamPoolBadge();
+      });
+      const exChkClr = document.getElementById("examCheckClearBtn");
+      if (exChkClr) exChkClr.addEventListener("click", () => {
+        document.querySelectorAll("#examChecklistGrid .exam-chk-item:not(:disabled)").forEach(cb => cb.checked = false);
+        updateExamPoolBadge();
+      });
+      initExamBuilderSelectors();
+
       function startModelTest() {
         const nameVal = (stuNameInput ? stuNameInput.value : "").trim() || (isOwner ? "ওনার প্রিভিউ" : "");
         const rollVal = (stuRollInput ? stuRollInput.value : "").trim();
@@ -1968,11 +2925,9 @@
         }
 
         const reqCount = Number(document.getElementById("examCountSelect").value) || 25;
-        const topicSel = document.getElementById("examTopicSelect");
-        const tid = topicSel.value;
-        const topicLabel = topicSel.options[topicSel.selectedIndex] ? topicSel.options[topicSel.selectedIndex].textContent : "সব টপিক";
-        const eligible = MCQS.filter(m => tid === "ALL" || m.topicId === tid);
-        if (!eligible.length) { showToast("এই টপিকে কোনো MCQ নেই!", "err"); return; }
+        const scope = getSelectedExamScope();
+        const eligible = scope.eligible || [];
+        if (!eligible.length) { showToast("নির্বাচিত টপিক/অধ্যায়ে এখনো কোনো লাইভ MCQ নেই! অন্তত ১টি লাইভ টপিক বা অধ্যায় নির্বাচন করো।", "err"); return; }
 
         const shuffled = fisherYatesShuffle(eligible);
         examPool = shuffled.slice(0, Math.min(reqCount, shuffled.length));
@@ -1980,7 +2935,20 @@
         examSubmitted = false;
         examSecLeft = examPool.length * 60;
         examStartMs = Date.now();
-        examActiveMeta = { name: nameVal, roll: rollVal || "—", topicId: tid, topicLabel, isOwnerPreview: isOwner };
+        examActiveMeta = {
+          name: nameVal,
+          roll: rollVal || "—",
+          examMode: scope.examMode,
+          examModeLabel: scope.examModeLabel,
+          subjectId: scope.subjectId,
+          subjectLabel: scope.subjectLabel,
+          chapterIds: scope.chapterIds,
+          chapterLabel: scope.chapterLabel,
+          topicIds: scope.topicIds,
+          topicId: scope.topicId,
+          topicLabel: scope.topicLabel,
+          isOwnerPreview: isOwner
+        };
 
         document.getElementById("examSetupBox").classList.add("hidden");
         const resBox = document.getElementById("examResultBox");
@@ -2063,8 +3031,15 @@
           date: new Date(nowMs).toLocaleString("bn-BD"),
           name: examActiveMeta.name,
           roll: examActiveMeta.roll,
-          topicId: examActiveMeta.topicId,
-          topicLabel: examActiveMeta.topicLabel,
+          examMode: examActiveMeta.examMode || "chapter",
+          examModeLabel: examActiveMeta.examModeLabel || "অধ্যায় পরীক্ষা",
+          subjectId: examActiveMeta.subjectId || "chem1",
+          subjectLabel: examActiveMeta.subjectLabel || "রসায়ন ১ম পত্র",
+          chapterIds: examActiveMeta.chapterIds || ["chem1_ch2"],
+          chapterLabel: examActiveMeta.chapterLabel || "অধ্যায় ২: গুণগত রসায়ন",
+          topicIds: examActiveMeta.topicIds || [],
+          topicId: examActiveMeta.topicId || "ALL",
+          topicLabel: examActiveMeta.topicLabel || "সব টপিক",
           total: examPool.length,
           correct,
           wrong,
@@ -2080,6 +3055,7 @@
           saveAndSyncExamResult(record).then(syncInfo => {
             if (syncInfo && syncInfo.synced) showToast("ফলাফল ওনারের ক্লাউড র‍্যাঙ্কিংয়ে পাঠানো হয়েছে (৭ দিন থাকবে)!", "ok");
             else showToast("ফলাফল সংরক্ষিত হয়েছে!", "ok");
+            if (typeof window.refreshPublicLeaderboard === "function") window.refreshPublicLeaderboard(true);
           });
         } else {
           showToast("ওনার প্রিভিউ সম্পন্ন হয়েছে (শিক্ষার্থীদের র‍্যাঙ্কিংয়ে যুক্ত করা হয়নি)।", "ok");
@@ -2170,18 +3146,66 @@
       let latestOwnerRanked = [];
       let clearConfirmArmed = false;
 
-      function renderOwnerTableAndPodium(ranked) {
-        const cntEl = document.getElementById("cntOwnerRes");
-        if (cntEl) cntEl.textContent = toBnNum(ranked.length);
+      let activeOwnerRankCat = "overall";
 
-        const uniqueStudents = new Set(ranked.map(r => (r.name || "").trim().toLowerCase() + "|" + (r.roll || "").trim().toLowerCase())).size;
-        const avgPct = ranked.length ? (ranked.reduce((a, r) => a + r.pct, 0) / ranked.length).toFixed(1) : "0.0";
-        const topPct = ranked.length ? ranked[0].pct.toFixed(1) : "0.0";
+      function populateRankScopeDropdowns(prefix) {
+        const sEl = document.getElementById(prefix + "SubjFilter");
+        const cEl = document.getElementById(prefix + "ChapFilter");
+        const tEl = document.getElementById(prefix + "TopicFilter");
+        if (!sEl || !cEl || !tEl) return;
+        if (!sEl.options.length) {
+          sEl.innerHTML = getRegistry().map(s => `<option value="${s.id}">${s.icon} ${s.shortName}</option>`).join("");
+          sEl.value = "chem1";
+        }
+        const subj = getSubjectById(sEl.value);
+        const prevCh = cEl.value;
+        cEl.innerHTML = (subj.chapters || []).map(ch => `<option value="${ch.id}">${ch.number}: ${ch.title}</option>`).join("");
+        const hasPrev = (subj.chapters || []).some(c => c.id === prevCh);
+        cEl.value = hasPrev ? prevCh : ((subj.chapters.find(c => c.live) || subj.chapters[0]).id);
+
+        const { chapter } = getChapterById(cEl.value);
+        const tList = getChapterTopics(chapter);
+        tEl.innerHTML = `<option value="ALL">সব টপিক (${toBnNum(tList.length)}টি)</option>` +
+          tList.map((t, i) => `<option value="${t.id}">${toBnNum(i + 1)}. ${t.title}</option>`).join("");
+      }
+
+      function syncRankScopeVisibility(prefix, cat) {
+        const wrap = document.getElementById(prefix + "ScopeFilters");
+        const sEl = document.getElementById(prefix + "SubjFilter");
+        const cEl = document.getElementById(prefix + "ChapFilter");
+        const tEl = document.getElementById(prefix + "TopicFilter");
+        if (!wrap || !sEl || !cEl || !tEl) return;
+        const showWrap = (cat === "chapter" || cat === "subject" || cat === "topic");
+        wrap.classList.toggle("hidden", !showWrap);
+        sEl.classList.toggle("hidden", !showWrap);
+        cEl.classList.toggle("hidden", !(cat === "chapter" || cat === "topic"));
+        tEl.classList.toggle("hidden", cat !== "topic");
+      }
+
+      function getRankScopeFilters(prefix) {
+        return {
+          subjectId: document.getElementById(prefix + "SubjFilter")?.value || "chem1",
+          chapterId: document.getElementById(prefix + "ChapFilter")?.value || "chem1_ch2",
+          topicId: document.getElementById(prefix + "TopicFilter")?.value || "ALL"
+        };
+      }
+
+      function renderOwnerTableAndPodium(rawRanked) {
+        const allRecs = Array.isArray(rawRanked) ? rawRanked : [];
+        const cntEl = document.getElementById("cntOwnerRes");
+        if (cntEl) cntEl.textContent = toBnNum(allRecs.length);
+
+        syncRankScopeVisibility("owner", activeOwnerRankCat);
+        const catRanked = computeCategoryRanking(allRecs, activeOwnerRankCat, getRankScopeFilters("owner"));
+
+        const uniqueStudents = new Set(allRecs.map(r => (r.name || "").trim().toLowerCase() + "|" + (r.roll || "").trim().toLowerCase())).size;
+        const avgPct = catRanked.length ? (catRanked.reduce((a, r) => a + r.pct, 0) / catRanked.length).toFixed(1) : "0.0";
+        const topPct = catRanked.length ? catRanked[0].pct.toFixed(1) : "0.0";
 
         const statsBox = document.getElementById("ownerResStats");
         if (statsBox) {
           statsBox.innerHTML = [
-            { v: toBnNum(ranked.length), l: "৭ দিনের মোট পরীক্ষা" },
+            { v: toBnNum(allRecs.length), l: "৭ দিনের মোট পরীক্ষা" },
             { v: toBnNum(uniqueStudents), l: "মোট পরীক্ষার্থী" },
             { v: toBnNum(avgPct) + "%", l: "গড় নির্ভুলতা" },
             { v: toBnNum(topPct) + "%", l: "সর্বোচ্চ ফলাফল" }
@@ -2190,32 +3214,32 @@
 
         const podiumBox = document.getElementById("ownerPodiumBox");
         if (podiumBox) {
-          if (!ranked.length) {
+          if (!catRanked.length) {
             podiumBox.innerHTML = "";
           } else {
             const medals = ["🥇", "🥈", "🥉"];
-            podiumBox.innerHTML = ranked.slice(0, 3).map((r, i) => `
+            podiumBox.innerHTML = catRanked.slice(0, 3).map((r, i) => `
               <div class="podium-card rank-${i + 1}">
                 <div class="podium-medal">${medals[i]}</div>
                 <div class="podium-name">${renderRichText(r.name)}</div>
                 <div class="podium-roll">রোল/ব্যাচ: ${renderRichText(r.roll || "—")}</div>
                 <div class="podium-score">${toBnNum(r.score)} / ${toBnNum(r.total)} (${toBnNum(r.pct)}%)</div>
-                <div style="font-size:0.76rem; color:var(--text-2); margin-top:4px;">⏱️ ${formatDurationBn(r.timeSec)} • মেয়াদ: ${toBnNum(r.daysLeft)} দিন বাকি</div>
+                <div style="font-size:0.76rem; color:var(--text-2); margin-top:4px;">${renderRichText(r.examModeLabel || "")} • ⏱️ ${formatDurationBn(r.timeSec)}</div>
               </div>
             `).join("");
           }
         }
 
         const q = (document.getElementById("ownerResSearch")?.value || "").trim().toLowerCase();
-        const filtered = ranked.filter(r => {
+        const filtered = catRanked.filter(r => {
           if (!q) return true;
-          return ((r.name || "") + " " + (r.roll || "") + " " + (r.topicLabel || "")).toLowerCase().includes(q);
+          return ((r.name || "") + " " + (r.roll || "") + " " + (r.subjectLabel || "") + " " + (r.chapterLabel || "") + " " + (r.topicLabel || "")).toLowerCase().includes(q);
         });
 
         const tblBox = document.getElementById("ownerResTableBox");
         if (!tblBox) return;
         if (!filtered.length) {
-          tblBox.innerHTML = `<p style="padding:14px; color:var(--text-2);">সর্বশেষ ৭ দিনে কোনো পরীক্ষার ফলাফল পাওয়া যায়নি।</p>`;
+          tblBox.innerHTML = `<p style="padding:14px; color:var(--text-2);">এই ক্যাটাগরিতে সর্বশেষ ৭ দিনে কোনো পরীক্ষার ফলাফল পাওয়া যায়নি।</p>`;
           return;
         }
         tblBox.innerHTML = `
@@ -2225,12 +3249,12 @@
                 <th>র‍্যাঙ্ক</th>
                 <th>শিক্ষার্থীর নাম</th>
                 <th>রোল / ব্যাচ</th>
-                <th>টপিক</th>
+                <th>ধরন ও বিষয়</th>
+                <th>অধ্যায় / টপিক</th>
                 <th>স্কোর</th>
                 <th>নির্ভুলতা</th>
                 <th>সময়</th>
-                <th>তারিখ</th>
-                <th>মেয়াদ বাকি</th>
+                <th>মেয়াদ</th>
               </tr>
             </thead>
             <tbody>
@@ -2240,11 +3264,11 @@
                   <td><strong>${medal}</strong></td>
                   <td><strong>${renderRichText(r.name)}</strong></td>
                   <td>${renderRichText(r.roll || "—")}</td>
-                  <td>${renderRichText(r.topicLabel || "সব টপিক")}</td>
+                  <td><span class="tag-chip">${renderRichText(r.examModeLabel || "")}</span> ${renderRichText(r.subjectLabel || "")}</td>
+                  <td style="font-size:0.8rem;">${renderRichText(r.chapterLabel || "")} • ${renderRichText(r.topicLabel || "")}</td>
                   <td style="color:var(--gold); font-weight:700;">${toBnNum(r.score)} / ${toBnNum(r.total)}</td>
                   <td style="color:var(--green); font-weight:700;">${toBnNum(r.pct)}%</td>
                   <td>${formatDurationBn(r.timeSec)}</td>
-                  <td style="font-size:0.78rem;">${renderRichText(r.date || "")}</td>
                   <td><span class="tag-chip">${toBnNum(r.daysLeft)} দিন</span></td>
                 </tr>`;
               }).join("")}
@@ -2252,6 +3276,23 @@
           </table>
         `;
       }
+
+      populateRankScopeDropdowns("owner");
+      document.querySelectorAll("#ownerCatTabs .rank-cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#ownerCatTabs .rank-cat-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeOwnerRankCat = btn.dataset.orcat || "overall";
+          renderOwnerTableAndPodium(latestOwnerRanked);
+        });
+      });
+      ["ownerSubjFilter", "ownerChapFilter", "ownerTopicFilter"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("change", () => {
+          if (id === "ownerSubjFilter" || id === "ownerChapFilter") populateRankScopeDropdowns("owner");
+          renderOwnerTableAndPodium(latestOwnerRanked);
+        });
+      });
 
       let ownerLivePollInt = null;
       function stopOwnerLivePoll() {
@@ -2341,6 +3382,363 @@
         });
       }
 
+
+
+      // -------------------- REDWAN'S METHOD-STYLE PORTAL CONTROLLER --------------------
+      let latestPublicRanked = [];
+      let publicLbPollInt = null;
+
+      window.stopPublicLbPoll = stopPublicLbPoll;
+      window.refreshPublicLeaderboard = refreshPublicLeaderboard;
+      function stopPublicLbPoll() {
+        if (publicLbPollInt) { clearInterval(publicLbPollInt); publicLbPollInt = null; }
+      }
+
+      function renderPodiumCards(targetEl, ranked) {
+        if (!targetEl) return;
+        if (!ranked.length) {
+          targetEl.innerHTML = `<div class="q-card" style="grid-column:1/-1; text-align:center; padding:18px; color:var(--text-2);">
+            এখনো গত ৭ দিনে কোনো পরীক্ষার ফলাফল জমা পড়েনি। প্রথম পরীক্ষার্থী হিসেবে নাম লেখাতে <strong>মডেল টেস্ট</strong> দাও!
+          </div>`;
+          return;
+        }
+        const medals = ["🥇", "🥈", "🥉"];
+        targetEl.innerHTML = ranked.slice(0, 3).map((r, i) => `
+          <div class="podium-card rank-${i + 1}">
+            <div class="podium-medal">${medals[i]}</div>
+            <div class="podium-name">${renderRichText(r.name)}</div>
+            <div class="podium-roll">রোল/ব্যাচ: ${renderRichText(r.roll || "—")}</div>
+            <div class="podium-score">${toBnNum(r.score)} / ${toBnNum(r.total)} (${toBnNum(r.pct)}%)</div>
+            <div style="font-size:0.76rem; color:var(--text-2); margin-top:4px;">⏱️ ${formatDurationBn(r.timeSec)} • ${renderRichText(r.topicLabel || "সব টপিক")}</div>
+          </div>
+        `).join("");
+      }
+
+      let activePublicRankCat = "overall";
+
+      function renderPublicLeaderboardUI(rawRanked) {
+        const allRecs = Array.isArray(rawRanked) ? rawRanked : [];
+        const overallRanked = computeCategoryRanking(allRecs, "overall", {});
+        renderPodiumCards(document.getElementById("homePodiumBox"), overallRanked);
+
+        syncRankScopeVisibility("lb", activePublicRankCat);
+        const catRanked = computeCategoryRanking(allRecs, activePublicRankCat, getRankScopeFilters("lb"));
+        renderPodiumCards(document.getElementById("lbPodiumBox"), catRanked);
+
+        const uniqueStudents = new Set(allRecs.map(r => (r.name || "").trim().toLowerCase() + "|" + (r.roll || "").trim().toLowerCase())).size;
+        const avgPct = catRanked.length ? (catRanked.reduce((a, r) => a + r.pct, 0) / catRanked.length).toFixed(1) : "0.0";
+        const topPct = catRanked.length ? catRanked[0].pct.toFixed(1) : "0.0";
+
+        const lbStats = document.getElementById("lbStatsBox");
+        if (lbStats) {
+          lbStats.innerHTML = [
+            { v: toBnNum(allRecs.length), l: "৭ দিনের মোট পরীক্ষা" },
+            { v: toBnNum(uniqueStudents), l: "সক্রিয় পরীক্ষার্থী" },
+            { v: toBnNum(avgPct) + "%", l: "গড় নির্ভুলতা" },
+            { v: toBnNum(topPct) + "%", l: "সর্বোচ্চ নির্ভুলতা" }
+          ].map(s => `<div class="stat-card"><div class="stat-val">${s.v}</div><div class="stat-lbl">${s.l}</div></div>`).join("");
+        }
+
+        const q = (document.getElementById("lbSearchInput")?.value || "").trim().toLowerCase();
+        const filtered = catRanked.filter(r => {
+          if (!q) return true;
+          return ((r.name || "") + " " + (r.roll || "") + " " + (r.subjectLabel || "") + " " + (r.chapterLabel || "") + " " + (r.topicLabel || "")).toLowerCase().includes(q);
+        });
+
+        const lbTbl = document.getElementById("lbTableBox");
+        if (!lbTbl) return;
+        if (!filtered.length) {
+          lbTbl.innerHTML = `<p style="padding:14px; color:var(--text-2);">এই ক্যাটাগরিতে এখনো কোনো ফলাফল জমা পড়েনি। প্রথম পরীক্ষার্থী হিসেবে নাম লেখাতে মডেল টেস্ট দাও!</p>`;
+          return;
+        }
+        lbTbl.innerHTML = `
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>র‍্যাঙ্ক</th>
+                <th>শিক্ষার্থীর নাম</th>
+                <th>রোল / ব্যাচ</th>
+                <th>ধরন ও বিষয়</th>
+                <th>অধ্যায় / টপিক</th>
+                <th>স্কোর</th>
+                <th>নির্ভুলতা</th>
+                <th>সময়</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.slice(0, 30).map(r => {
+                const medal = r.rank === 1 ? "🥇 ১" : r.rank === 2 ? "🥈 ২" : r.rank === 3 ? "🥉 ৩" : "#" + toBnNum(r.rank);
+                return `<tr>
+                  <td><strong>${medal}</strong></td>
+                  <td><strong>${renderRichText(r.name)}</strong></td>
+                  <td>${renderRichText(r.roll || "—")}</td>
+                  <td><span class="tag-chip">${renderRichText(r.examModeLabel || "")}</span> ${renderRichText(r.subjectLabel || "")}</td>
+                  <td style="font-size:0.8rem;">${renderRichText(r.chapterLabel || "")} • ${renderRichText(r.topicLabel || "")}</td>
+                  <td style="color:var(--gold); font-weight:700;">${toBnNum(r.score)} / ${toBnNum(r.total)}</td>
+                  <td style="color:var(--green); font-weight:700;">${toBnNum(r.pct)}%</td>
+                  <td>${formatDurationBn(r.timeSec)}</td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      populateRankScopeDropdowns("lb");
+      document.querySelectorAll("#lbCatTabs .rank-cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#lbCatTabs .rank-cat-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          activePublicRankCat = btn.dataset.rcat || "overall";
+          renderPublicLeaderboardUI(latestPublicRanked);
+        });
+      });
+      ["lbSubjFilter", "lbChapFilter", "lbTopicFilter"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("change", () => {
+          if (id === "lbSubjFilter" || id === "lbChapFilter") populateRankScopeDropdowns("lb");
+          renderPublicLeaderboardUI(latestPublicRanked);
+        });
+      });
+
+      async function refreshPublicLeaderboard(silent) {
+        if (!silent) {
+          const localNow = rankExamResults(loadLocalResults());
+          latestPublicRanked = localNow;
+          renderPublicLeaderboardUI(localNow);
+        }
+        const res = await fetchMergedRankedResults();
+        const rankedList = Array.isArray(res) ? res : (res && Array.isArray(res.ranked) ? res.ranked : []);
+        latestPublicRanked = rankedList;
+        renderPublicLeaderboardUI(rankedList);
+      }
+
+      const CHAPTER_RESOURCE_VIEWS = new Set(["viewMcq", "viewChapter", "viewVideos", "viewLabs", "viewSq", "viewCq"]);
+      let activeFolderSubjectId = "chem1";
+      let activeFolderChapterId = "chem1_ch2";
+
+      function showCoursesLevel(level) {
+        const lSubj = document.getElementById("coursesLevelSubjects");
+        const lChap = document.getElementById("coursesLevelChapters");
+        if (lSubj) lSubj.classList.toggle("hidden", level !== "subjects");
+        if (lChap) lChap.classList.toggle("hidden", level !== "chapters");
+      }
+
+      function renderSubjectFolders() {
+        const grid = document.getElementById("subjectFoldersGrid");
+        if (!grid) return;
+        grid.innerHTML = getRegistry().map(s => {
+          const liveCnt = (s.chapters || []).filter(c => c.live).length;
+          const totalCnt = (s.chapters || []).length;
+          return `
+            <div class="folder-card ${liveCnt ? "is-live" : ""}" data-open-subj="${s.id}">
+              <div>
+                <div class="folder-card-top">
+                  <span class="folder-icon-lg">📁 ${s.icon}</span>
+                  ${liveCnt ? `<span class="portal-badge-live">🟢 ${toBnNum(liveCnt)}টি লাইভ</span>` : `<span class="portal-badge-soon">⏳ শীঘ্রই</span>`}
+                </div>
+                <h4 style="margin-top:10px; font-size:1.02rem; color:var(--text-0);">${s.shortName}</h4>
+                <p style="font-size:0.82rem; color:var(--text-2); margin-top:4px;">মোট ${toBnNum(totalCnt)}টি অধ্যায় সাজানো আছে</p>
+              </div>
+              <span class="bento-link">${liveCnt ? "ফোল্ডার খোলো →" : "অধ্যায় তালিকা দেখো →"}</span>
+            </div>
+          `;
+        }).join("");
+        grid.querySelectorAll("[data-open-subj]").forEach(card => {
+          card.addEventListener("click", () => openSubjectFolder(card.dataset.openSubj));
+        });
+      }
+
+      function openSubjectFolder(subjectId) {
+        activeFolderSubjectId = subjectId || "chem1";
+        const subj = getSubjectById(activeFolderSubjectId);
+        const titleEl = document.getElementById("activeSubjectFolderTitle");
+        if (titleEl) titleEl.textContent = subj.icon + " " + subj.shortName;
+        const liveCnt = (subj.chapters || []).filter(c => c.live).length;
+        const badgeEl = document.getElementById("activeSubjectLiveBadge");
+        if (badgeEl) {
+          badgeEl.textContent = liveCnt ? toBnNum(liveCnt) + "টি অধ্যায় লাইভ" : "শীঘ্রই যুক্ত হচ্ছে";
+          badgeEl.className = liveCnt ? "portal-badge-live" : "portal-badge-soon";
+        }
+
+        const cGrid = document.getElementById("chapterFoldersGrid");
+        if (cGrid) {
+          cGrid.innerHTML = (subj.chapters || []).map(ch => {
+            const mcqCnt = getChapterMcqs(ch).length;
+            const topCnt = getChapterTopics(ch).length;
+            return `
+              <div class="folder-card ${ch.live ? "is-live" : ""}" data-open-chap="${ch.id}" data-chap-live="${ch.live ? "1" : "0"}">
+                <div>
+                  <div class="folder-card-top">
+                    <span class="folder-icon-lg">📂</span>
+                    ${ch.live ? `<span class="portal-badge-live">🟢 LIVE</span>` : `<span class="portal-badge-soon">⏳ শীঘ্রই</span>`}
+                  </div>
+                  <h4 style="margin-top:10px; font-size:1rem; color:var(--text-0);">${ch.number}: ${ch.title}</h4>
+                  <p style="font-size:0.82rem; color:var(--text-2); margin-top:4px;">
+                    ${ch.live ? toBnNum(topCnt) + " টপিক • " + toBnNum(mcqCnt) + " MCQ • ভিডিও, ল্যাব, SQ ও CQ" : "এই অধ্যায়ের কনটেন্ট প্রস্তুত হলেই এখানে খুলবে।"}
+                  </p>
+                </div>
+                <span class="bento-link">${ch.live ? "অধ্যায় ফোল্ডার খোলো →" : "শীঘ্রই আসছে"}</span>
+              </div>
+            `;
+          }).join("");
+          cGrid.querySelectorAll("[data-open-chap]").forEach(card => {
+            card.addEventListener("click", () => {
+              if (card.dataset.chapLive !== "1") {
+                showToast("এই অধ্যায়ের কনটেন্ট শীঘ্রই যুক্ত হবে!", "ok");
+                return;
+              }
+              openChapterFolder(card.dataset.openChap, "viewMcq");
+            });
+          });
+        }
+        showCoursesLevel("chapters");
+      }
+
+      function openChapterFolder(chapterId, resourceViewId) {
+        activeFolderChapterId = chapterId || "chem1_ch2";
+        const { subject, chapter } = getChapterById(activeFolderChapterId);
+        activeFolderSubjectId = subject.id;
+        const targetView = CHAPTER_RESOURCE_VIEWS.has(resourceViewId) ? resourceViewId : "viewMcq";
+
+        const sLbl = document.getElementById("chapWsSubjectLbl");
+        if (sLbl) sLbl.textContent = subject.shortName;
+        const tLbl = document.getElementById("chapWsTitleLbl");
+        if (tLbl) tLbl.textContent = chapter.number + ": " + chapter.title;
+
+        // Highlight Courses & Chapters in top nav, show Chapter Workspace Bar
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.view === "viewCourses"));
+        document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === targetView));
+        const wsBar = document.getElementById("chapterWorkspaceBar");
+        if (wsBar) wsBar.classList.remove("hidden");
+        document.querySelectorAll("#chapterSubtabs .chap-subtab").forEach(b => b.classList.toggle("active", b.dataset.cview === targetView));
+
+        if (targetView === "viewLabs") startLabLoop();
+        else stopLabLoop();
+        if (typeof window.stopOwnerLivePoll === "function") window.stopOwnerLivePoll();
+        stopPublicLbPoll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function switchPortalView(viewId) {
+        if (CHAPTER_RESOURCE_VIEWS.has(viewId)) {
+          openChapterFolder(activeFolderChapterId || "chem1_ch2", viewId);
+          return;
+        }
+        const wsBar = document.getElementById("chapterWorkspaceBar");
+        if (wsBar) wsBar.classList.add("hidden");
+        const btn = document.querySelector('.nav-tab[data-view="' + viewId + '"]');
+        if (btn) {
+          btn.click();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      // Wire inner chapter subtabs
+      document.querySelectorAll("#chapterSubtabs .chap-subtab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          SFX.tab();
+          openChapterFolder(activeFolderChapterId, btn.dataset.cview);
+        });
+      });
+
+      // Wire Back buttons & Quick Chapter Exam button
+      const backSubjBtn = document.getElementById("backToSubjectsBtn");
+      if (backSubjBtn) backSubjBtn.addEventListener("click", () => showCoursesLevel("subjects"));
+
+      const chapBackBtn = document.getElementById("chapBackToSubjBtn");
+      if (chapBackBtn) chapBackBtn.addEventListener("click", () => {
+        const wsBar = document.getElementById("chapterWorkspaceBar");
+        if (wsBar) wsBar.classList.add("hidden");
+        stopLabLoop();
+        document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.view === "viewCourses"));
+        document.querySelectorAll(".view-panel").forEach(p => p.classList.toggle("active", p.id === "viewCourses"));
+        openSubjectFolder(activeFolderSubjectId);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      const chapExamBtn = document.getElementById("chapWsExamBtn");
+      if (chapExamBtn) chapExamBtn.addEventListener("click", () => {
+        switchPortalView("viewExam");
+        const modeBtn = document.querySelector('#examModeTabs .exam-mode-btn[data-emode="chapter"]');
+        if (modeBtn) modeBtn.click();
+      });
+
+      // Hide chapter workspace bar whenever any top-level nav tab is clicked, and reset Courses to Subjects level
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const wsBar = document.getElementById("chapterWorkspaceBar");
+          if (wsBar) wsBar.classList.add("hidden");
+          if (btn.dataset.view === "viewCourses") {
+            renderSubjectFolders();
+            showCoursesLevel("subjects");
+          }
+        });
+      });
+
+      renderSubjectFolders();
+
+      // Wire brand logo click -> Home
+      const brandHomeBtn = document.getElementById("brandHomeBtn");
+      if (brandHomeBtn) brandHomeBtn.addEventListener("click", () => switchPortalView("viewPortalHome"));
+
+      // Wire all [data-jump] buttons & cards
+      document.querySelectorAll("[data-jump]").forEach(el => {
+        el.addEventListener("click", () => switchPortalView(el.dataset.jump));
+      });
+
+      // Wire Founder photo on Portal Home
+      if (BRAND && BRAND.founderDataUri) {
+        const pfImg = document.getElementById("portalFounderImg");
+        if (pfImg) pfImg.src = BRAND.founderDataUri;
+      }
+
+      // Wire Course Catalog Filters
+      document.querySelectorAll(".course-filter-btn").forEach(fBtn => {
+        fBtn.addEventListener("click", () => {
+          document.querySelectorAll(".course-filter-btn").forEach(x => x.classList.remove("active"));
+          fBtn.classList.add("active");
+          const f = fBtn.dataset.cfilter;
+          document.querySelectorAll("#courseCatalogGrid .course-card").forEach(card => {
+            card.classList.toggle("hidden", f !== "all" && card.dataset.csubj !== f);
+          });
+        });
+      });
+
+      // Wire Leaderboard search & refresh
+      const lbSearch = document.getElementById("lbSearchInput");
+      if (lbSearch) lbSearch.addEventListener("input", () => renderPublicLeaderboardUI(latestPublicRanked));
+      const lbRefresh = document.getElementById("lbRefreshBtn");
+      if (lbRefresh) lbRefresh.addEventListener("click", () => { refreshPublicLeaderboard(false); showToast("লিডারবোর্ড আপডেট হয়েছে!", "ok"); });
+
+      // Sync public leaderboard when viewing Home or Leaderboard tabs
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.view === "viewLeaderboard") {
+            refreshPublicLeaderboard(false);
+            stopPublicLbPoll();
+            publicLbPollInt = setInterval(() => refreshPublicLeaderboard(true), 10000);
+          } else {
+            stopPublicLbPoll();
+            if (btn.dataset.view === "viewPortalHome") refreshPublicLeaderboard(true);
+          }
+        });
+      });
+
+      // Initial load of home counters & live leaderboard preview
+      const hcMcq = document.getElementById("homeCntMcq");
+      if (hcMcq) hcMcq.textContent = toBnNum(MCQS.length);
+      const hcSq = document.getElementById("homeCntSq");
+      if (hcSq) hcSq.textContent = toBnNum(SQS.length);
+      const hcCq = document.getElementById("homeCntCq");
+      if (hcCq) hcCq.textContent = toBnNum(CQS.length);
+      const hcTop = document.getElementById("homeCntTopics");
+      if (hcTop) hcTop.textContent = toBnNum(TOPICS.length);
+      const hcLab = document.getElementById("homeCntLabs");
+      if (hcLab) hcLab.textContent = toBnNum(LABS.length);
+      const hcVid = document.getElementById("homeCntVideos");
+      if (hcVid) hcVid.textContent = toBnNum(VIDEOS.length);
+      refreshPublicLeaderboard(false);
 
       // -------------------- 4-TAB AI DRAWER SHELL --------------------
       const aiDrawer = document.getElementById("aiDrawer");
