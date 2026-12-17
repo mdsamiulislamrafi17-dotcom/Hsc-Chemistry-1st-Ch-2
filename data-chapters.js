@@ -1028,90 +1028,106 @@ window.SUBJECT_REGISTRY = [
     id: "chem1",
     name: "রসায়ন ১ম পত্র (Chemistry 1st Paper)",
     shortName: "রসায়ন ১ম পত্র",
+    nameEn: "Chemistry 1st Paper",
+    shortNameEn: "Chemistry 1st Paper",
     icon: "⚗️",
     chapters: [
-      { id: "chem1_ch1", number: "অধ্যায় ১", title: "ল্যাবরেটরির নিরাপদ ব্যবহার", live: false, topicsKey: null, mcqKey: null },
-      { id: "chem1_ch2", number: "অধ্যায় ২", title: "গুণগত রসায়ন (Qualitative Chemistry)", live: true, topicsKey: "CHAPTER_TOPICS", mcqKey: "MCQ_DATA" },
-      { id: "chem1_ch3", number: "অধ্যায় ৩", title: "মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন", live: false, topicsKey: null, mcqKey: null },
-      { id: "chem1_ch4", number: "অধ্যায় ৪", title: "রাসায়নিক পরিবর্তন", live: false, topicsKey: null, mcqKey: null },
-      { id: "chem1_ch5", number: "অধ্যায় ৫", title: "কর্মমুখী রসায়ন", live: false, topicsKey: null, mcqKey: null }
+      { id: "chem1_ch1", number: "অধ্যায় ১", title: "ল্যাবরেটরির নিরাপদ ব্যবহার", numberEn: "Chapter 1", titleEn: "Safe Use of Laboratory", live: false, topicsKey: null, mcqKey: null },
+      { id: "chem1_ch2", number: "অধ্যায় ২", title: "গুণগত রসায়ন (Qualitative Chemistry)", numberEn: "Chapter 2", titleEn: "Qualitative Chemistry", live: true, topicsKey: "CHAPTER_TOPICS", mcqKey: "MCQ_DATA" },
+      { id: "chem1_ch3", number: "অধ্যায় ৩", title: "মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন", numberEn: "Chapter 3", titleEn: "Periodic Properties & Chemical Bonding", live: false, topicsKey: null, mcqKey: null },
+      { id: "chem1_ch4", number: "অধ্যায় ৪", title: "রাসায়নিক পরিবর্তন", numberEn: "Chapter 4", titleEn: "Chemical Changes", live: false, topicsKey: null, mcqKey: null },
+      { id: "chem1_ch5", number: "অধ্যায় ৫", title: "কর্মমুখী রসায়ন", numberEn: "Chapter 5", titleEn: "Vocational Chemistry", live: false, topicsKey: null, mcqKey: null }
     ]
   },
   {
     id: "chem2",
     name: "রসায়ন ২য় পত্র (Chemistry 2nd Paper)",
     shortName: "রসায়ন ২য় পত্র",
+    nameEn: "Chemistry 2nd Paper",
+    shortNameEn: "Chemistry 2nd Paper",
     icon: "🧪",
     chapters: [
-      { id: "chem2_ch1", number: "অধ্যায় ১", title: "পরিবেশ রসায়ন", live: false, topicsKey: null, mcqKey: null },
-      { id: "chem2_ch2", number: "অধ্যায় ২", title: "জৈব রসায়ন", live: false, topicsKey: null, mcqKey: null },
-      { id: "chem2_ch3", number: "অধ্যায় ৩", title: "পরিমাণগত রসায়ন", live: false, topicsKey: null, mcqKey: null },
-      { id: "chem2_ch4", number: "অধ্যায় ৪", title: "তড়িৎ রসায়ন", live: false, topicsKey: null, mcqKey: null }
+      { id: "chem2_ch1", number: "অধ্যায় ১", title: "পরিবেশ রসায়ন", numberEn: "Chapter 1", titleEn: "Environmental Chemistry", live: false, topicsKey: null, mcqKey: null },
+      { id: "chem2_ch2", number: "অধ্যায় ২", title: "জৈব রসায়ন", numberEn: "Chapter 2", titleEn: "Organic Chemistry", live: false, topicsKey: null, mcqKey: null },
+      { id: "chem2_ch3", number: "অধ্যায় ৩", title: "পরিমাণগত রসায়ন", numberEn: "Chapter 3", titleEn: "Quantitative Chemistry", live: false, topicsKey: null, mcqKey: null },
+      { id: "chem2_ch4", number: "অধ্যায় ৪", title: "তড়িৎ রসায়ন", numberEn: "Chapter 4", titleEn: "Electrochemistry", live: false, topicsKey: null, mcqKey: null }
     ]
   },
   {
     id: "phys1",
     name: "পদার্থবিজ্ঞান ১ম পত্র (Physics 1st Paper)",
     shortName: "পদার্থবিজ্ঞান ১ম পত্র",
+    nameEn: "Physics 1st Paper",
+    shortNameEn: "Physics 1st Paper",
     icon: "⚛️",
     chapters: [
-      { id: "phys1_ch2", number: "অধ্যায় ২", title: "ভেক্টর", live: false, topicsKey: null, mcqKey: null },
-      { id: "phys1_ch4", number: "অধ্যায় ৪", title: "নিউটনীয় বলবিদ্যা", live: false, topicsKey: null, mcqKey: null },
-      { id: "phys1_ch5", number: "অধ্যায় ৫", title: "কাজ, শক্তি ও ক্ষমতা", live: false, topicsKey: null, mcqKey: null },
-      { id: "phys1_ch6", number: "অধ্যায় ৬", title: "মহাকর্ষ ও অভিকর্ষ", live: false, topicsKey: null, mcqKey: null }
+      { id: "phys1_ch2", number: "অধ্যায় ২", title: "ভেক্টর", numberEn: "Chapter 2", titleEn: "Vector", live: false, topicsKey: null, mcqKey: null },
+      { id: "phys1_ch4", number: "অধ্যায় ৪", title: "নিউটনীয় বলবিদ্যা", numberEn: "Chapter 4", titleEn: "Newtonian Mechanics", live: false, topicsKey: null, mcqKey: null },
+      { id: "phys1_ch5", number: "অধ্যায় ৫", title: "কাজ, শক্তি ও ক্ষমতা", numberEn: "Chapter 5", titleEn: "Work, Energy & Power", live: false, topicsKey: null, mcqKey: null },
+      { id: "phys1_ch6", number: "অধ্যায় ৬", title: "মহাকর্ষ ও অভিকর্ষ", numberEn: "Chapter 6", titleEn: "Gravitation & Gravity", live: false, topicsKey: null, mcqKey: null }
     ]
   },
   {
     id: "phys2",
     name: "পদার্থবিজ্ঞান ২য় পত্র (Physics 2nd Paper)",
     shortName: "পদার্থবিজ্ঞান ২য় পত্র",
+    nameEn: "Physics 2nd Paper",
+    shortNameEn: "Physics 2nd Paper",
     icon: "⚡",
     chapters: [
-      { id: "phys2_ch1", number: "অধ্যায় ১", title: "তাপগতিবিদ্যা", live: false, topicsKey: null, mcqKey: null },
-      { id: "phys2_ch2", number: "অধ্যায় ২", title: "স্থির তড়িৎ", live: false, topicsKey: null, mcqKey: null },
-      { id: "phys2_ch3", number: "অধ্যায় ৩", title: "চল তড়িৎ", live: false, topicsKey: null, mcqKey: null }
+      { id: "phys2_ch1", number: "অধ্যায় ১", title: "তাপগতিবিদ্যা", numberEn: "Chapter 1", titleEn: "Thermodynamics", live: false, topicsKey: null, mcqKey: null },
+      { id: "phys2_ch2", number: "অধ্যায় ২", title: "স্থির তড়িৎ", numberEn: "Chapter 2", titleEn: "Static Electricity", live: false, topicsKey: null, mcqKey: null },
+      { id: "phys2_ch3", number: "অধ্যায় ৩", title: "চল তড়িৎ", numberEn: "Chapter 3", titleEn: "Current Electricity", live: false, topicsKey: null, mcqKey: null }
     ]
   },
   {
     id: "math1",
     name: "উচ্চতর গণিত ১ম পত্র (Higher Math 1st Paper)",
     shortName: "উচ্চতর গণিত ১ম পত্র",
+    nameEn: "Higher Math 1st Paper",
+    shortNameEn: "Higher Math 1st Paper",
     icon: "📐",
     chapters: [
-      { id: "math1_ch1", number: "অধ্যায় ১", title: "ম্যাট্রিক্স ও নির্ণায়ক", live: false, topicsKey: null, mcqKey: null },
-      { id: "math1_ch3", number: "অধ্যায় ৩", title: "সরলরেখা", live: false, topicsKey: null, mcqKey: null },
-      { id: "math1_ch9", number: "অধ্যায় ৯", title: "অন্তরীকরণ", live: false, topicsKey: null, mcqKey: null },
-      { id: "math1_ch10", number: "অধ্যায় ১০", title: "যোগজীকরণ", live: false, topicsKey: null, mcqKey: null }
+      { id: "math1_ch1", number: "অধ্যায় ১", title: "ম্যাট্রিক্স ও নির্ণায়ক", numberEn: "Chapter 1", titleEn: "Matrices & Determinants", live: false, topicsKey: null, mcqKey: null },
+      { id: "math1_ch3", number: "অধ্যায় ৩", title: "সরলরেখা", numberEn: "Chapter 3", titleEn: "Straight Lines", live: false, topicsKey: null, mcqKey: null },
+      { id: "math1_ch9", number: "অধ্যায় ৯", title: "অন্তরীকরণ", numberEn: "Chapter 9", titleEn: "Differentiation", live: false, topicsKey: null, mcqKey: null },
+      { id: "math1_ch10", number: "অধ্যায় ১০", title: "যোগজীকরণ", numberEn: "Chapter 10", titleEn: "Integration", live: false, topicsKey: null, mcqKey: null }
     ]
   },
   {
     id: "math2",
     name: "উচ্চতর গণিত ২য় পত্র (Higher Math 2nd Paper)",
     shortName: "উচ্চতর গণিত ২য় পত্র",
+    nameEn: "Higher Math 2nd Paper",
+    shortNameEn: "Higher Math 2nd Paper",
     icon: "📊",
     chapters: [
-      { id: "math2_ch3", number: "অধ্যায় ৩", title: "জটিল সংখ্যা", live: false, topicsKey: null, mcqKey: null },
-      { id: "math2_ch4", number: "অধ্যায় ৪", title: "বহুপদী ও বহুপদী সমীকরণ", live: false, topicsKey: null, mcqKey: null }
+      { id: "math2_ch3", number: "অধ্যায় ৩", title: "জটিল সংখ্যা", numberEn: "Chapter 3", titleEn: "Complex Numbers", live: false, topicsKey: null, mcqKey: null },
+      { id: "math2_ch4", number: "অধ্যায় ৪", title: "বহুপদী ও বহুপদী সমীকরণ", numberEn: "Chapter 4", titleEn: "Polynomials & Polynomial Equations", live: false, topicsKey: null, mcqKey: null }
     ]
   },
   {
     id: "bio1",
     name: "জীববিজ্ঞান ১ম পত্র (Biology 1st Paper)",
     shortName: "জীববিজ্ঞান ১ম পত্র",
+    nameEn: "Biology 1st Paper",
+    shortNameEn: "Biology 1st Paper",
     icon: "🧬",
     chapters: [
-      { id: "bio1_ch1", number: "অধ্যায় ১", title: "কোষ ও এর গঠন", live: false, topicsKey: null, mcqKey: null },
-      { id: "bio1_ch2", number: "অধ্যায় ২", title: "কোষ বিভাজন", live: false, topicsKey: null, mcqKey: null }
+      { id: "bio1_ch1", number: "অধ্যায় ১", title: "কোষ ও এর গঠন", numberEn: "Chapter 1", titleEn: "Cell & Its Structure", live: false, topicsKey: null, mcqKey: null },
+      { id: "bio1_ch2", number: "অধ্যায় ২", title: "কোষ বিভাজন", numberEn: "Chapter 2", titleEn: "Cell Division", live: false, topicsKey: null, mcqKey: null }
     ]
   },
   {
     id: "bio2",
     name: "জীববিজ্ঞান ২য় পত্র (Biology 2nd Paper)",
     shortName: "জীববিজ্ঞান ২য় পত্র",
+    nameEn: "Biology 2nd Paper",
+    shortNameEn: "Biology 2nd Paper",
     icon: "🫀",
     chapters: [
-      { id: "bio2_ch1", number: "অধ্যায় ১", title: "প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস", live: false, topicsKey: null, mcqKey: null },
-      { id: "bio2_ch4", number: "অধ্যায় ৪", title: "রক্ত সঞ্চালন", live: false, topicsKey: null, mcqKey: null }
+      { id: "bio2_ch1", number: "অধ্যায় ১", title: "প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস", numberEn: "Chapter 1", titleEn: "Animal Diversity & Classification", live: false, topicsKey: null, mcqKey: null },
+      { id: "bio2_ch4", number: "অধ্যায় ৪", title: "রক্ত সঞ্চালন", numberEn: "Chapter 4", titleEn: "Human Physiology: Blood & Circulation", live: false, topicsKey: null, mcqKey: null }
     ]
   }
 ];
